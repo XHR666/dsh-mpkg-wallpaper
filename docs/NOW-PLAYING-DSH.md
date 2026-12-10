@@ -774,7 +774,7 @@ slot 刚渲染时的 **prelim 值**，这次没复现到）—— 也就是说�
 
 行号是**取证时**的快照（`lib/client.js` 修前 15437 行 / `lib/now-playing.js` 修前 994 行），改动后会漂移，按函数名定位。
 
-| # | 现场（用户原话的意思） | 根因（文件:行，修前） | 修法 | 修前真机读数 | 修后真机读数 |
+| # | 现场 | 根因（文件:行，修前） | 修法 | 修前读数 | 修后读数 |
 |---|---|---|---|---|---|
 | 1 | 导入 **video 类 MPKG** 音频无法播放 | ①`lib/client.js:1154` `video.muted = true` 硬编码、全仓无第二处给视频元素赋 `muted`；②NP 的音量键只写设置（`lib/client.js:5291`） | 新增 `applyVideoMute()`（`lib/client.js`，被 `showVideoEl`/`showVideoEdge`/`npApplyMute` 调用）：设置项 `mute` 真正管住视频元素；NP 静音键改成"写设置 **+** 落元素" | 探针 A2 档：`video.muted=true`、设置点了也不变（旧 B3/B4 FAIL） | `A7 mozHasAudio=true` / `A8 canVolume=true` / `B4 点一次 ⇒ 元素 muted=false` |
 | 1b | 视频壁纸到底**有没有音轨** | 不是猜的：`ffprobe -show_entries stream=codec_type` 用户那张 `dd/3582362359/Mid-Autumn Hoshino.mp4` ⇒ `0,h264,video` + `1,aac,audio,20.015s`；目录扫描 `custom-scene-audio?folder=3582362359` ⇒ `count:0`（音轨在**容器里**，不在目录里） | 浏览器侧如实显示：`npVideoAudio()` 读 `mozHasAudio`/`audioTracks`，**明确 false** 时副标题写"该视频没有音轨"并把静音键禁用；**判断不了**（null）就不禁用 | — | `A7` 直读 `mozHasAudio=true`；无音轨分支由 `np-media-test` B3/B3b/B3c 三条夹具钉住 |
@@ -1032,7 +1032,7 @@ $ find dd/3582362359 -type f \( -iname '*.mp3' -o -iname '*.wav' -o -iname '*.og
    而 `.catch(() => {})` 把它**吞掉** ⇒ 视频永远停在 `paused=true`/`currentTime=0`：
    **画面冻住、也没有任何声音**，于是静音开关"开/关都听不到声音"（根本没在放，开关自然无效）。
 2. **全仓没有改电平的地方**：NP-3 的"第四个键"是**布尔 muted 开关**（`npTransport` 的 `mute` 分支
-   → 既有设置项 `mute`），没有任何 `volume` 落点 ⇒ 用户原话"打开之后也不能调整它开启的音量"。
+   → 既有设置项 `mute`），没有任何 `volume` 落点 ⇒ 卡片打开后仍不能调节已经开启的音量。
 
 **修法**
 

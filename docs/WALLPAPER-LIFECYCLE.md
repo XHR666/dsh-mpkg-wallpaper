@@ -102,7 +102,7 @@ VOzbGW_overlay(fixed,1440×900) → … → hHd-Xa_footArea → … → pI_x6G_s
 ① clearBg (lib/client.js:14175) 写 webUrl: undefined / sceneKey: undefined
    + mpwStickySource (lib/client.js:878) 的语义是"undefined = 本次没改到 ⇒ 从旧档带回来"
    ⇒ 点"清除壁纸"：名字/类型显示"无"，但 webUrl 还在 ⇒ applyFromStorage 又走 web 分支
-     ⇒ 壁纸**被重新加载了一遍**（用户原话）。
+     ⇒ 壁纸**被重新加载了一遍**。
 ② applyFromStorage (lib/client.js:4752) "有 webUrl 就走 web"（不看类型/形状）
    + 所有换档调用点都用 undefined 表达"清掉旧字段" ⇒ 每次换档都留残留 webUrl
    ⇒ 切到 mp4 档：先挂 web 帧（旧目录 `/raw` 404）→ 场景看门狗打 mpw-scene-fallback
@@ -376,8 +376,7 @@ B14 正对照（可见时重挂载真的 `play()`）、B15 零 pageerror。
 
 ## 7. A 交互音/角色语音不进播放器清单
 
-用户原话：「交互里面的角色会播放特定的声音 …… 把这个声音文件从音频播放里排除掉，不然我音频播放
-放的是角色的语音，而不是背景音」。
+交互里的角色语音要从播放清单里排除，播放器应放背景音，而不是角色语音。
 
 ### 7.1 分类器（`mpwClassifyWebAudio`，纯函数，逐条给依据）
 
@@ -424,8 +423,7 @@ B14 正对照（可见时重挂载真的 `play()`）、B15 零 pageerror。
 
 ## 8. B 联动开关（`npLinkWallpaper`）关闭后的语义
 
-用户原话：「关闭状态下它的暂停播放用不了 —— 如果我在**暂停状态下**把开关关闭，那这个壁纸就不能
-动起来；如果我在**播放状态下**把开关关闭，那它还是可以继续播放，就是**不能暂停**了」。
+联动关闭后：暂停中的壁纸保持暂停，播放中的壁纸继续播放，关闭之后不能再把正在播放的壁纸暂停。
 
 规格 + 落点：`mpwLinkAlign(linkOn, prevLinkOn, cardPaused)`（纯状态机）
 * **关**（`linkOn=false` 且发生了切换）⇒ `"none"`：**不许改变壁纸当前播放状态**（暂停就保持暂停、
