@@ -1,7 +1,6 @@
 # NOW-PLAYING-DSH.md —— Now playing 挂到 DSH 左侧栏「设置」上方（NP-1）
 
-> 2026-09-19。用户原话（第 1 条，逐字）：
-> 「**now playing 挂载到 dsh 设置上面 有一个开关启用是否挂载 左边栏收起就隐藏**」
+> 2026-09-19。第 1 条：Now Playing 挂在设置入口上方，有开关，左栏收起时隐藏。
 > 编号 **NP-1**（代码注释写 `①(NP-1 …)`）。组件本体来自 **Bencho**（MIT，见 §2）；
 > 与上游的逐项差异见 §2.2。相关文档：`../docs/COPYING-RULES.md` §4 台账 #13、
 > `THIRD-PARTY.md` §6、`docs/CLIENT-JS-SPLIT-ASSESSMENT.md`（内联形态的依据）、
@@ -69,7 +68,7 @@
 |---|---|
 | 组件 | **Bencho** 的 "Now playing"（上游文件 `Sound.tsx` + 随附样式表） |
 | 许可 | **MIT**（`bencho.dev/licence`），用户已确认 |
-| 移植方式 | **逐行移植、注释原文保留**。用户原话：「它们解释了这些数字为什么是这个值，也是这份代码值得照抄而不是重写的主要原因」 |
+| 移植方式 | **逐行移植、注释原文保留**。这些注释解释常数为什么取这个值。 |
 | 归属落点 | 本仓 `THIRD-PARTY.md` §6；跨仓台账 `../docs/COPYING-RULES.md` §4 #13 |
 | 反向纪律 | `we-scene-demo/demo/now-playing/**`（**GPL-3.0-or-later**）只被**读来核对数学**，**一行都没有拷进本仓**（`../docs/COPYING-RULES.md` §2.2 "GPL 永不进插件"）。判据：本文件与两份源里 0 处来自该仓的标识符/注释/常量组织 ⟶ **复核更正①（§7.5.1）：这条判据实测不成立（注释行重合 349/600、标识符重合 29/199），原因与替换后的方向性判据见 §7.5.1** |
 
@@ -85,7 +84,7 @@
 | 6 | 类名 `snd-` | `mpw_np_`，全部落在自有锚点 `[data-mpw-now-playing]` 下 | `tools/style-scope-guard.mjs` 只放行 `.mpw*` / `[data-mpw*]` / `#mpw-*` 三类锚点 |
 | 7 | 14 个 Bencho token 未定义 | 在组件根上**本地定义**为 `--mpw-np-*`（有宿主等价物的**只读**映射到 `--dsw-*`） | 不新增全局变量、不覆盖任何宿主 token；`--ink-rgb` 按上游要求给**三个裸数字**（无宿主等价物） |
 | 8 | `useTween` / `useSpring` 用 rAF | 同一条 0→1 补间（`tweenTo`）放在控制器里，**自停**（到站即 `cancelAnimationFrame`） | 本仓铁律"不许用常驻 rAF"；且组件是嵌在宿主 React 树里的外来节点，状态压到控制器一层更好测 |
-| 9 | 无"侧栏收起"概念（它在画布上） | 加装收起隐藏（§5） | 用户第 3 条要求 |
+| 9 | 无"侧栏收起"概念（它在画布上） | 加装收起隐藏（§5） | 该项要求 |
 | 10 | 同文件的 Sound-board / 曲库页区块（`.snd-wake/.snd-grid/.snd-key/.snd-num/.snd-name/.sfx-wall`） | **未移植** | 它们不是这个组件（是同一文件里的另外两块工具） |
 
 ### 2.3 14 个 token 的映射表
@@ -300,7 +299,7 @@ NP-3（提交 `9be7ec5`）按新需求把 `DEFAULT_NP_NOW_PLAYING` 改成 **`tru
 | **B11** | 走**真实 apply 路径**（`tools/_stub.mjs` 加载真 `client.js` + 真 `apply()`）后，桩 DOM 全树扫 `data-mpw-now-playing` ⇒ **0 命中** |
 | **B8/B10** | 真 `buildCss`：关档里 `data-mpw-now-playing` / `.mpw_np_` 命中 **0 次**；开档 = **关档 + NP 段**（`split(NP段).join('') === 关档`，**逐字节**纯增量） |
 
-### 6.2 单实例（用户第 1 条之外的"别点出两个来"）
+### 6.2 单实例（该项之外的"别点出两个来"）
 
 * `setEnabled(true)` 在**已经开着**时只做"重锚定 + 重判据"，**不重建容器**（E6：连开 4 次 + 强制重锚 ⇒ 全树 1 个）。
 * `setEnabled(false)` 先按自己摘、再用选择器兜底扫一遍（清掉可能游离的节点），然后**断开全部观察者**（E7/E9）。
@@ -352,7 +351,7 @@ $ node tools/now-playing-test.mjs
 
 | 变异 | 改什么 | 期望变红 | 它防的是 |
 |---|---|---|---|
-| `threshold-reverted-to-always-expanded` | `width < NP_COLLAPSE_MAX_W` → `width < 1` | **D** | 收起时组件不隐藏（用户第 3 条要求静默失效） |
+| `threshold-reverted-to-always-expanded` | `width < NP_COLLAPSE_MAX_W` → `width < 1` | **D** | 收起时组件不隐藏（该项要求静默失效） |
 | `switch-default-flipped-to-true` | `DEFAULT_NP_NOW_PLAYING = false` → `true` | **B** | 默认就往用户侧栏里注入 DOM + 装观察者 |
 | `single-instance-guard-removed` | 删掉"已经开着就只重锚"的守卫 | **E** | 重复开关叠出第二个容器 |
 | `generated-region-drifted` | 往生成区塞一个空格 | **A** | 形态 (A) 的经典坑：生成物与源静默漂移 |
@@ -899,7 +898,7 @@ node tools/np-media-live-probe.mjs --selftest              # 判据自证：8 PA
    本轮**不做**；界面上这种情况如实写"网页壁纸声音"并 `canPlay=false`（不假装能暂停 WebAudio）。
 2. **我们放的音轨 vs 壁纸自己放同一首**：目录里那首若被壁纸自己的脚本也播了，会叠音。已做的防护：
    我们的播放器**在放音时强制静音帧内**（`npAudioOwns()` → `applyWebMute` → `frame.muted=true`）。
-   用户现场那个 `backgroundmuisc.mp3` 恰好是**孤儿文件**（壁纸脚本 0 引用），所以观察不到叠音；
+   现场那个 `backgroundmuisc.mp3` 恰好是**孤儿文件**（壁纸脚本 0 引用），所以观察不到叠音；
    "壁纸自己也播"的组合**没有真机样例可验**（未证）。
 3. **宿主/壁纸自身脚本的 pageerror**：探针跑的时候稳定有 10 条（`can't access property "install", t is undefined`、
    `set src ... HTMLScriptElement`、`rawcanvas is null`、`me_ani_loadErr_other`、sandbox 下读 cookie 被拒），
@@ -913,7 +912,7 @@ node tools/np-media-live-probe.mjs --selftest              # 判据自证：8 PA
    所以"取消静音"需要先把卡片展开 —— 这是设计取舍，不是坏键（`B1` 判据断言了展开态确有 4 键）。
 7. **只能人眼看的**：卡片外观/动画的观感（形状过弯好不好看、磨砂与背景的对比）、
    悬浮态下与 better-sidebar 底部面板的视觉叠压。截图 4 张可人眼复核，但不构成机器判据。
-8. **没能复现的一条**：用户说"点上一首会把**壁纸视频重载**一下"。修前修后的探针读数都显示传输键
+8. **没能复现的一条**：点上一首会把壁纸视频重载一下。修前修后的探针读数都显示传输键
    **没有**改 iframe src、没有 `loadstart/emptied`、没有 mount 信标（`D2` 修前就 PASS）。
    最接近的解释是：旧"回到开头"键把**视频壁纸**的 `currentTime` 归零、画面跳回开头，被读成"重载"
    —— 但那发生在视频档，用户当时说的是 web 档，**这一点我没能复现**（如实记在这里）。
@@ -1119,7 +1118,7 @@ $ find dd/3582362359 -type f \( -iname '*.mp3' -o -iname '*.wav' -o -iname '*.og
 | **视频容器内**（用户那张 `3582362359`） | ✅ 如实 `1/1` | ✅（就是那个 `<video>` 的音轨） | 单个媒体 ⇒ `canPrev/canNext` 如实 **disabled**（不假装有列表） |
 
 ⇒ 旧写法**无条件取基名**（`path.split(/[\\/]/).pop()`）⇒ 子目录档恒 404、包内档恒 403：
-"上一首/下一首"看着在切、其实一条都放不出来（用户现场第 ④ 条）。
+"上一首/下一首"看着在切、其实一条都放不出来（现场）。
 
 ### 7.8.5b 真机最后一跳：修后仍然"点了播放键没反应 / 拖不动"的两条根因
 

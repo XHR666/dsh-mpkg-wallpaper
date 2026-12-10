@@ -215,8 +215,8 @@ bash tools/check.sh                           # 门禁第 11 步就是全量模�
 * 生成产物里有 `//` 行注释被带进 CSS（`lib/client.js` 的 aqua 文字块），浏览器会丢弃这些行——
   本护栏只做注释剥离，不把它算作作用域问题。
 
-| `host:JObwrW-panel` | `[class*="JObwrW_panel"]` | anchor | 宿主"上下文已用"小面板（用户第 3 条⑥）：与其它弹层同一套玻璃（底+模糊+圆角），真机 HTML 由用户提供 |
-| `host:groupTitle` | `[class*="_groupTitle"]`（弹层内） | anchor | 宿主弹层分组标题条（用户第 3 条⑤）：只清宿主白底使其透出容器玻璃，不加自己的底/模糊 |
+| `host:JObwrW-panel` | `[class*="JObwrW_panel"]` | anchor | 宿主"上下文已用"小面板（该项⑥）：与其它弹层同一套玻璃（底+模糊+圆角），真机 HTML 由用户提供 |
+| `host:groupTitle` | `[class*="_groupTitle"]`（弹层内） | anchor | 宿主弹层分组标题条（该项⑤）：只清宿主白底使其透出容器玻璃，不加自己的底/模糊 |
 | `host:aria-modal` | `[aria-modal="true"]` | anchor | 只有**模态**才禁止玻璃（containing block 风险）；非模态 role=dialog 小面板保留玻璃 |
 
 ## 2026-11-01 追加（T05 回收站两态对比）
@@ -249,4 +249,4 @@ bash tools/check.sh                           # 门禁第 11 步就是全量模�
 | `host:chat-user-stack` | refine | `[class*="userRow"]` / `[class*="userStack"]` | DSH022(2026-11-15)：用户消息行/内容壳（Sixlwa_userRow/userStack，右对齐、宽上限 70%）：B12 关档只给 userStack 刷表面 token + 撤子树 blur，行本体与几何不动 | 本表 |
 | `host:aria-hidden-deco` | refine | `[aria-hidden="true"]` | DSH022(2026-11-15)：宿主装饰层标记（菜单 material 内层 div aria-hidden=true，无子节点）：只作为已锚定弹层壳下的特异性细化（DSH022 内层 material 透明化的暗色抬档变体），不单独命中任何元素 | 本表 |
 | `host:changes-hover-preview` | anchor | `[data-changes-hover-preview]` | 2026-11-18：宿主改动文件悬停预览（FileDiff header/body）。卡片底用 `--dsw-alias-bg-layer-1`，有壁纸时半透明且没有模糊，未改行透出后面的字。只给 `:has(> [data-changes-hover-preview])` 补菜单档模糊，红/绿行底色不动 | 本表 |
-| `host:plugin-page-natural` | anchor | `[data-natural]` | 2026-11-18：插件页吸顶 Header 的 `::before` 用半透明 `--dsw-alias-bg-base` 铺出一条接近「悬浮关掉时标题栏」大小的白底。只把这条伪元素改成透明加模糊 | 本表 |
+| `host:plugin-page-natural` | anchor | `[data-natural]` | 2026-11-18：插件页吸顶 Header 的 `::before` 用半透明 `--dsw-alias-bg-base` 铺出一条接近标题栏高度的底。这条伪元素改成透明且不再自带模糊，和下面的页面看同一张壁纸 | 本表 |

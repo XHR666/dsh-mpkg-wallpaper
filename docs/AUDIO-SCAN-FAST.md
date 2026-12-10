@@ -1,6 +1,6 @@
 # 音频 / 场景视频扫描提速 —— 量到的瓶颈、插件侧改动、渲染器侧待接的 3 处
 
-> 2026-09-15，用户第 1 条反馈：「扫描音频的速度能否快些？…hina `3554161528` 的音频要过个两三秒才能扫出来」。
+> 2026-09-15，该项。
 > 本文是**证据 + 交接单**。计时台 `tools/audio-scan-bench.mjs`（音频）、`tools/scene-video-bench.mjs`（场景视频）；
 > 门禁 `tools/audio-scan-test.mjs` / `tools/scene-audio-route-test.mjs` / `tools/scene-video-test.mjs`
 > （已接入 `tools/check.sh` 第 7、8 步）。

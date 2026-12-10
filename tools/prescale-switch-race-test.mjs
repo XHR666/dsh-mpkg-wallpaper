@@ -380,7 +380,7 @@ const resp = (status, jsonBody, okFlag) => ({
 /* ═══════════ B 段：宿主真路由端到端（桩 ffmpeg） ═══════════ */
 console.log('\n══ B 宿主：切档竞态 / 归属 / 半成品 / 验活角色 ══');
 {
-  // B1 切档 → 立刻切回（用户现场链路）
+  // B1 切档 → 立刻切回（现场链路）
   cleanCache(); cleanLog();
   process.env.STUB_BYTES = '512'; process.env.STUB_SLEEP_MS = '60000';
   const A = await start(transcodeRoute, PLAY);

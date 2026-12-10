@@ -1,4 +1,4 @@
-// tools/now-playing-test.mjs —— ①(NP-1 2026-09-19 用户第 1 条) Now playing 的常驻门禁
+// tools/now-playing-test.mjs —— ①(NP-1 2026-09-19 该项) Now playing 的常驻门禁
 //
 // 为什么需要它：
 //   这一轮往**宿主的左侧栏**里放了一个控件（需求：「now playing 挂载到 dsh 设置上面
@@ -725,7 +725,7 @@ const MUTS = [
   {
     id: 'threshold-reverted-to-always-expanded',
     expect: 'D',
-    why: '把"量到窄栏（< 阈值）⇒ 收起"改成永不收起（= 收起时组件不隐藏，用户第 3 条要求失效）',
+    why: '把"量到窄栏（< 阈值）⇒ 收起"改成永不收起（= 收起时组件不隐藏，该项要求失效）',
     mut: (s) => s.replace('if (measurable) return true;', 'if (false) return true;'),
   },
   {

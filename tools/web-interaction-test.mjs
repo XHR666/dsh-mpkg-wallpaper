@@ -1,4 +1,4 @@
-// tools/web-interaction-test.mjs — 网页壁纸**交互注入**回归（用户第 11 条）
+// tools/web-interaction-test.mjs — 网页壁纸**交互注入**回归（该项）
 //
 // 覆盖（每条断言对应一个真实失败模式或安全边界，不是"跑一遍不报错"）：
 //   A 坐标归一化：窗口 client 坐标 → iframe 内 client 像素（含滚动/祖先缩放/帧小于舞台/非有限值）

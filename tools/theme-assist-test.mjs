@@ -5,10 +5,10 @@
 //     (A) 应用外框 `[class*="_frame"]` 仍**不透明**地盖在壁纸层（z-index:-1）之上 ⇒ 壁纸完全不可见；
 //     (B) 输入框 `[class*="composerSeat"]` 的遮罩渐变终点 = `--dsw-alias-bg-base` ⇒ 底色半透明后
 //         它遮不住滚到输入框下面的正文（正文糊进输入框）；
-//     (C) 4K 源 + 壁纸层虚化 ⇒ 桌面端明显卡（旧实现只提示，不改默认值；2026-10-02 用户第 1 项起
+//     (C) 4K 源 + 壁纸层虚化 ⇒ 桌面端明显卡（旧实现只提示，不改默认值；2026-10-02 该项起
 //         **默认自动降到 1080p**，带 `?autocap=off` 回退口。**同日的第 2 次拍板**：降档只对当前壁纸
 //         **临时生效、不写设置、不弹「转码中」条** —— 上一版把 resMax 写进设置，之后每次改外观设置都
-//         重走转码判断并弹条 = 用户第 1 条 bug。**同日的第 3 次拍板**（原话"不弹条"）：连软重挂引起的
+//         重走转码判断并弹条 = 该项 bug。**同日的第 3 次拍板**（原话"不弹条"）：连软重挂引起的
 //         **真实**转码进度也不许派发 ⇒ `mpwAutoCapSilence(true/false)` 静音窗口 + `mpwBusyEmit` 双守卫
 //         （判据见 D 组 ⑬/D14 与 E10）。
 //   版本事实（决定了"必须运行期探测"）：**不同宿主构建的取色变量不同**（一个用 `--dsw-alias-bg-base`、
@@ -349,7 +349,7 @@ ok('A5 台账 + 还原入口在源码里（`__mpwThemeAssist` / `data-mpw-frame-
 ok('A6 闸门/应用接线：apply 路径调用 `mpwApplyThemeAssist(section)`',
   /try \{ mpwApplyThemeAssist\(section\); \}/.test(SRC))
 
-/* ── ①(2026-10-02 用户第 1/2 项) 新增行为的接线判据 ───────────────────────── */
+/* ── ①(2026-10-02 该项) 新增行为的接线判据 ───────────────────────── */
 ok('A7 ≥4K 自动降档：临时覆盖 + 判据函数 + 回退口 + 两份台账都在源码里（`mpwAutoCapTransient`、`mpwResMaxEffective`、`MPW_4K_AUTOCAP_RES = 1920`、`?autocap=off`、`__mpw4kAutoCap`、`__mpwPerfNote.autoCap`）',
   /let mpwAutoCapTransient = null;/.test(SRC) && /function mpwResMaxEffective\(/.test(SRC)
   && /function mpw4kAutoCapDecision\(/.test(SRC)
@@ -532,9 +532,9 @@ const HOST4K_B = 'host:?ltoken=t&file=other4k.mp4'    // 另一张 ≥4K 壁纸�
 const SV4K = 'sv=1&host:?ltoken=t&file=scene.mp4'     // scene 内嵌视频（宿主 /transcode 认不出 ⇒ 不可转码）
 const T4K_A = 'http://127.0.0.1:1/api/mpkg-wallpaper/transcode?src=' + encodeURIComponent(HOST4K) + '&fps=30&maxW=1920'
 const T4K_B = 'http://127.0.0.1:1/api/mpkg-wallpaper/transcode?src=' + encodeURIComponent(HOST4K_B) + '&fps=30&maxW=1920'
-/* D 组判据的真值来源（2026-10-02 用户第 1/2 条 + 拍板，第 2 次修正）：
+/* D 组判据的真值来源（2026-10-02 该项 + 拍板，第 2 次修正）：
    自动降档**不再落盘** —— 上一版 `commit({resMax:1920}, true)` 会让之后每次改外观设置都重走转码判断、
-   弹出「转码中」进度条（用户第 1 条 bug）。现在只设模块级**临时覆盖** + 软重挂当前壁纸。
+   弹出「转码中」进度条（该项 bug）。现在只设模块级**临时覆盖** + 软重挂当前壁纸。
    ⇒ 每条判据都同时盯三件事：①盘上一个字没写（面板桥 commit 与模块级 writeSection 两条口都没被调）；
    ②临时覆盖（唯一读取口 `mpwResMaxEffective`）读得到 1920；③软重挂确实走 1080p 档（重挂 URL 与进度查询都带 maxW=1920）。
    缺任何一条都说明"降档没真发生"或"又写盘了"。 */

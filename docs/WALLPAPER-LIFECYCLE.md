@@ -1,6 +1,6 @@
 # WALLPAPER-LIFECYCLE.md — 壁纸流水线真机 bug 批次（2026-09-20）
 
-> 现场：用户真机 `:3080`，素材 = 库根 `allwallpaper/dd/3580207945`
+> 现场：现场 `:3080`，素材 = 库根 `allwallpaper/dd/3580207945`
 > （`project.json`: `type:"web"` / `file:"index.html"` / `preview:"preview.gif"`，Vite 构建：
 > `index.html` + `assets/(index-*.js,index-*.css,font.ttf)` + `loadJson.json` + `BGM.wav` + `1-1.wav.ogg`…`5.wav.ogg`）
 > 与容器档 `custommpkg|小鸟游星野01_04.mpkg`（`converted:"mp4"`、内嵌 `bgcs_abydos03.mp4`）。
@@ -257,7 +257,7 @@ npPrimePlay 是唯一起播入口，它的闸门只有 wallUserPaused / powPause
 
 ### 6.4 H 后台挂载期起播（2026-09-25：Android 冻结→丢弃→**在后台重新加载**）
 
-用户现场（与 6.3 那次**不是**同一件事）：
+现场（与 6.3 那次**不是**同一件事）：
 
 > 「手机后台只有 Termux + Via 在跑；在哔哩哔哩 App 里看视频时**突然冒出声音**，而且与 B 站音频
 > 叠加（B 站没有被暂停）。回到 Via，发现 **DSH 页面需要重新加载**（= 页面此前被 Android
@@ -429,7 +429,7 @@ B14 正对照（可见时重挂载真的 `play()`）、B15 零 pageerror。
 
 规格 + 落点：`mpwLinkAlign(linkOn, prevLinkOn, cardPaused)`（纯状态机）
 * **关**（`linkOn=false` 且发生了切换）⇒ `"none"`：**不许改变壁纸当前播放状态**（暂停就保持暂停、
-  播放就继续播放）—— 这正是用户现场报坏的那条；
+  播放就继续播放）—— 这正是现场报坏的那条；
 * **开**（`false→true`）⇒ 按卡片当前状态对齐：卡片暂停 ⇒ `"pause"`、卡片在放 ⇒ `"resume"`
   （绝不出现"卡片显示在放、壁纸停着"两个状态打架）；
 * 值没变 ⇒ `"none"`（一个字节都不碰）。

@@ -5,7 +5,7 @@
 ## docs/AUDIO-SOURCES.md
 
 > 用户原话（判据来源）：
-设置前提（用户真机当时的档）：`mute = true`（面板写着静音）、`npLinkWallpaper = true`、壁纸 = `custommpkg|小鸟游星野01_04.mpkg`（video 档）。
+设置前提（现场当时的档）：`mute = true`（面板写着静音）、`npLinkWallpaper = true`、壁纸 = `custommpkg|小鸟游星野01_04.mpkg`（video 档）。
 | 每条记录带 `el.owner`（`ours` / `whale-widget` / `frame` / `other`） | 用户问"这声音是谁放的"时一眼能分类；`whale-widget` 就是按 `src` 里的 `/dsh-whale/` 认出来的 |
 用户原话：「不动别人的插件」「别人插件的音效**必须我去交互他才会出现，并不会自己出现**」。
 owner 只有 `whale-widget`（第三方，且按用户要求**不由我们控制**）。要让下一次**可定案**，本轮补了
@@ -27,7 +27,7 @@ owner 只有 `whale-widget`（第三方，且按用户要求**不由我们控制
 ## docs/zcode-progress-main.md
 
 > 背景：上一轮未提交改动经软链生效到真机后出现 §2 十二类回归（用户实测，有壁纸才出现）。
-> 读数来源：`docs/PROBE-READINGS-ROUND3-FINAL.md`（用户真机 Firefox 四轮采样）。
+> 读数来源：`docs/PROBE-READINGS-ROUND3-FINAL.md`（现场 Firefox 四轮采样）。
 - 真机验证要求（用户要求的实际层叠验证）：打开三点菜单 + 滚到代码块标题条贴住标题栏下方
 ## 修复（按用户要求的 wrapper/scroller 分层）
 | 迭代 3（91ad8c9，最终形态） | 按用户要求的 wrapper/scroller 分层：<br>**面板 = wrapper**：`overflow:hidden`（不滚动）+ 磨砂 ::before 回退 `absolute; inset:0`（不参与滚动内容布局，恒覆盖可视区）；三条路径（rsblur/unify/fullscreen）同族<br>**pane (dockkit-pane) = 内层滚动容器**：`overflow-x:hidden + overflow-y:auto + max-height:100%`（从与 strip 合写的规则拆出）<br>**面板填满视高**：`height: calc(100vh-20px)`（auto 被内容撑成半截，真机截图 54%）<br>**flex 链 min-height:0**：面板 `display:flex + flex-direction:column + 子代 min-height:0`（D1 读数：_paneBody 长到 1276 > panelBody 817，标准 flexbox 滚动修复）；pane max-height 从视口近似(100vh-60px)改为面板相对(100%) |

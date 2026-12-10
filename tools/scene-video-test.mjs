@@ -1,4 +1,4 @@
-// tools/scene-video-test.mjs —— 用户第 1 条反馈 ⑥c：`ensureSceneVideo` 改「索引先行」的回归门禁
+// tools/scene-video-test.mjs —— 该项的回归门禁
 //
 // 为什么重要：`ensureSceneVideo` 在**应用壁纸的关键路径**上（client.js `applySceneWallpaper`
 // → `checkSceneVideo(key)` 先探测、再决定静态帧还是视频；客户端给了 4s 超时就是因为它曾达 1–3s）。

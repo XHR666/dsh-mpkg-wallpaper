@@ -56,7 +56,7 @@ const OUT = arg('out', path.join(os.tmpdir(), 'mpw-scan-switch'))
 const AUTHORITY = arg('authority', '127.0.0.1:3080')
 const GROUP = arg('group', 'thumb')
 const SCANS = Math.max(1, Number(arg('scans', '3')) || 3)
-/** 扫描之后隔多久点「使用」。用户现场是"扫描完接着就切"，那时宿主还在串行解析容器预览
+/** 扫描之后隔多久点「使用」。现场是"扫描完接着就切"，那时宿主还在串行解析容器预览
  *  （真机读数：`/custom-mpkg-preview` 逐个 5.6s→11.8s 递增）⇒ 默认很短，才能复现"白了"。 */
 const PRE_SWITCH_MS = Math.max(0, Number(arg('pre-switch-ms', '800')) || 0)
 const SWITCH = String(arg('switch', '1,2')).split(',').map((x) => Number(x)).filter((x) => Number.isFinite(x))
@@ -531,11 +531,11 @@ print(json.dumps({'w':W,'h':H,'left':col(0,b),'right':col(W-b,W),'center':col(in
   if (GROUP === 'bg' || GROUP === 'all') {
     console.log('\n== 症状③：扫描 + 切档之后的壁纸层 ==')
     const scanClick = await clickLabel(SCAN_LABEL)
-    await sleep(PRE_SWITCH_MS)   // 不等缩略图加载完 —— 用户现场就是"扫描完接着切"
+    await sleep(PRE_SWITCH_MS)   // 不等缩略图加载完 —— 现场就是"扫描完接着切"
     const items = await page.evaluate(() => [...document.querySelectorAll('.mpw_wallProp')].length)
     console.log('  扫描 -> ' + JSON.stringify(scanClick) + '，隔 ' + PRE_SWITCH_MS + 'ms 就切档')
     console.log('  扫描出 ' + items + ' 个列表项；准备切档下标 ' + JSON.stringify(SWITCH))
-    /* NP 卡片进度条的那一下点击（用户现场"点了一下 Now Playing 的音频进度条，背景又加载出来了"）：
+    /* NP 卡片进度条的那一下点击（现场"点了一下 Now Playing 的音频进度条，背景又加载出来了"）：
        探针照做一遍，并把 `__mpwNpOps` / `__mpwBgSrcHeal` / console 顺序一并留痕 —— B2 要的是
        "到底是谁把层救回来的"，不是"点一下就好了"。 */
     const npBarClick = async () => {
@@ -587,7 +587,7 @@ print(json.dumps({'w':W,'h':H,'left':col(0,b),'right':col(W-b,W),'center':col(in
       /* 像素口径（独立于结构性判据）：壁纸对画面的贡献；≈0 = 所见就是纯色底 */
       const contrib = await wallContribution('switch' + idx + '-20s')
       console.log('     [' + idx + '] 像素差分（壁纸对画面的贡献）: ' + JSON.stringify(contrib))
-      /* 白了 ⇒ 照用户现场点一下 NP 进度条，并把"救回来的是哪条路"留痕（B2）。 */
+      /* 白了 ⇒ 照现场点一下 NP 进度条，并把"救回来的是哪条路"留痕（B2）。 */
       let rescue = null
       if (clicked.ok && !painted) {
         rescue = await npBarClick()

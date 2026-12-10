@@ -1,4 +1,4 @@
-// tools/audio-scan-bench.mjs —— 用户第 1 条反馈「扫描音频的速度能否快些」的**计时台**
+// tools/audio-scan-bench.mjs —— 该项的**计时台**
 //
 // 用途：把"音频扫描"拆成可比较的阶段，对真包给出一张耗时表。
 //       基准（对照量）**按 docs/AUDIO-TRACK-SPEC.md 的表格字面量写**，不取自任何外部仓库/

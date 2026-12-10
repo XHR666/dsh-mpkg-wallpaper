@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // tools/pkg-import-test.mjs —— 「单文件 .pkg / .mpkg 导入」真可用性回归
 //
-// 来历：用户第 4 项「支持导入 pkg 单文件和 mpkg 文件」的核验报告
+// 来历：该项的核验报告
 //   `../docs/PKG-IMPORT-VERIFICATION-20260923.md`（本机可复现）：
 //   · G1 单文件 `.pkg`（真机 magic `PKGV0022`）**没有任何入口**：`accept` 不含 `.pkg`、
 //        文件头嗅探只认 `PKGM` ⇒ 实测 0 次宿主调用 + `file.unsafe`；

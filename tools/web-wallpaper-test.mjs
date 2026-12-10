@@ -193,7 +193,7 @@ console.log('\n== B. 沙箱 iframe：最小必要集 + 三档（网页 shim / �
   ok(!plugin.applyErrors.length, 'B6 载入/接线期无 apply 错误')
 }
 
-/* ══════════════════ B7. 网页帧模式三档（用户第 9 条：同一张壁纸兼容档能加载、沙箱档加载不了） ══════════════════
+/* ══════════════════ B7. 网页帧模式三档（该项：同一张壁纸兼容档能加载、沙箱档加载不了） ══════════════════
    判据（契约）：
    ① 判定表只有一份（本模块），客户端镜像它 —— 三档的**属性映射 / shim 标记 / 能不能自动降级**
       必须逐项相等（镜像漂移 = 用户切了档但属性没跟着变，这种"开关能点没效果"必须被门禁拦住）；
@@ -276,7 +276,7 @@ console.log('\n== B7. 网页帧模式三档：属性 / shim 标记 / 自动降�
      ⇒ 有效档 source=setting、mode=compat。客户端"档里完全没有"的 default 路径由 B7c（模块侧
      resolveWebFrameMode({})）覆盖 —— 两侧读数不再相同是迁移的预期形状，不是镜像漂移。 */
   eq(Tc.frameResolve().source + '/' + Tc.frameResolve().mode, 'setting/compat', 'B7h boot 迁移把新默认写进档 ⇒ source=setting + compat（⑦迁移预期形状）')
-  /* B7i 风险预检接口（用户第 11 条）：URL 形状 + 标记/状态/文案（纯函数层；路由层见 tools/web-probe-test.mjs） */
+  /* B7i 风险预检接口（该项）：URL 形状 + 标记/状态/文案（纯函数层；路由层见 tools/web-probe-test.mjs） */
   eq(Tc.webProbeUrl({ folder: 'W' }), '/api/mpkg-wallpaper/web-probe?folder=W', 'B7i /web-probe URL 形状：folder=')
   eq(Tc.webProbeUrl({ ltoken: 'abc' }), '/api/mpkg-wallpaper/web-probe?ltoken=abc', 'B7i /web-probe URL 形状：ltoken=')
   eq(Tc.webProbeUrl({}), '', 'B7i 两个参数都没有 ⇒ 空串（不发必 400 的请求）')
@@ -945,7 +945,7 @@ console.log('\n== I. ①(WP-1) 主音量：宿主显式给音量才接管；默�
   env.sandbox.__mpwWebControl({ mpw: SHIM_MSG, op: 'policy', muted: false, volume: 1 })
   eq(own.muted, true, 'I4 作者自己静音的元素保持静音（不越权）')
 
-  // I5 宿主侧音频状态：默认仍静音（用户第 6 项的硬要求）+ 语义归一
+  // I5 宿主侧音频状态：默认仍静音（该项的硬要求）+ 语义归一
   const rep0 = mediaAudioReport(MEDIA_AUDIO_DEFAULTS)
   ok(rep0.muted === true && rep0.audible === false, 'I5 宿主默认档：muted=true ⇒ audible=false（默认仍静音）')
   eq(mediaAudioPatchForEntry(MEDIA_AUDIO_DEFAULTS), null, 'I5 默认档不下发音量给网页壁纸帧（种子里连 volume 键都不出现）')
@@ -1238,11 +1238,11 @@ console.log('\n== G. 宿主路由端到端：真注入 / 无标记零回归 / CO
   ok(collRows.every((r) => r.folderMpkg === true), 'G7 folderMpkg 标记在位')
 
   /* ══════════════ K. ①(WP-1) 宿主媒体音频控制 + 帧内存储路由（端到端）══════════════ */
-  console.log('  -- K. ①(WP-1) /media-audio（用户第 6 项）+ /web-store（存储 facade 落点）')
+  console.log('  -- K. ①(WP-1) /media-audio（该项）+ /web-store（存储 facade 落点）')
   const parse = (r) => { try { return JSON.parse(r.text) } catch { return {} } }
   const audioUrl = '/api/mpkg-wallpaper/media-audio'
 
-  // K1 默认档：**默认仍静音**（用户第 6 项硬要求）
+  // K1 默认档：**默认仍静音**（该项硬要求）
   const a0 = parse(await call(audioUrl))
   ok(a0.ok === true && a0.muted === true && a0.volume === 1 && a0.playing === true, 'K1 默认档 muted=true / volume=1 / playing=true')
   eq(a0.audible, false, 'K1 默认档 audible=false（**默认仍静音**，除非宿主显式打开）')

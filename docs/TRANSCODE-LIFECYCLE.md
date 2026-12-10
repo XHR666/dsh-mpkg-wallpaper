@@ -16,7 +16,7 @@
 
 | 判定 | 结论 | 关键读数 |
 |---|---|---|
-| H1 半完成状态 | **证实**（两层） | 切档断开后验活请求收 `502 {ok:false,error:'cancelled'}`；客户端把"被取消"读成"源不可用" ⇒ 撤 src + 隐藏壁纸层；否定答案被缓存 20s ⇒ 20s 内每次 apply 复发，过期后自愈 = 用户说的"过一会儿又能加载出来" |
+| H1 半完成状态 | **证实**（两层） | 切档断开后验活请求收 `502 {ok:false,error:'cancelled'}`；客户端把"被取消"读成"源不可用" ⇒ 撤 src + 隐藏壁纸层；否定答案被缓存 20s ⇒ 20s 内每次 apply 复发，过期后自愈，过一会儿又能加载出来 |
 | H2 关档不回退 | **证伪**（默认档） | `preScale=0 且 fpsCap=0 且 resMax=0` ⇒ `useTranscode=false`、`playUrl=原文件`；缓存键带档位（`maxW`+`scale`）⇒ 开/关档是两份产物，不互相顶替 |
 | H2 过曝 / 色彩丢失 | **证伪（8bit 源）** / **证实（>8bit·HDR）** | 8bit tv·bt709 / 未标注 / 全范围 pc 三种源：标签逐字保留，YAVG Δ = **−0.05 / +0.21 / 0.21**（阈值 1.0/255）；10bit HDR 源：旧命令产物 **仍是 `High 10 / yuv420p10le`**（浏览器多数无 High10 解码器 ⇒ 黑屏），已改显式降 8bit |
 
@@ -59,7 +59,7 @@
 
 * 旧 `mpwVerifyArm` 的 `onBad` 闭包只认"元素"，不认"验证的是哪个 URL / 哪一次挂载" ⇒ 预缩档的验活
   要等宿主转码（几十秒~分钟），期间用户切回关（新源=原片已挂好）⇒ **迟到的 `{ok:false}` 撤掉新源 +
-  把壁纸层 `display:none`**（`mpwBgArmErrorSet`）＝ 用户说的"壁纸就加载不出来了"。
+  把壁纸层 `display:none`**（`mpwBgArmErrorSet`）＝ 壁纸不再显示。
 * 旧 `mpwArmProbeCache` 对否定答案一视同仁缓存 **20s** ⇒ 期间每次 apply（**刷新壁纸 / 清空重选 /
   无关设置落点**）都复用它 ⇒ 反复复发；20s 过期后第一次 apply 就恢复 ＝"过一会儿又能加载出来"。
 * 还有一条让"刷新壁纸"像没反应的：`refreshBg` 只给**直读 URL** 加 `&_t=`，转码档 URL 逐字不变，
@@ -207,7 +207,7 @@ verdict 一致 + 变异自证。哪种机器上闸门才真的生效：见 `docs
    更少（无 zscale/tonemap 这一条已在代码注释里按 ffmpeg-static 的能力写明）。
 4. **代际守卫的"过期 done 不覆盖新账目"**只有单调 gen 的读数（race-test B5），没有为它单独造一个
    "旧任务迟到写回"的变异（`setTranscodeJob` 的 gen 守卫属防御性代码）。
-5. **用户现场的那次转码产物溯源未完成**：无法把 `~/.dsh-mpkg-wallpaper/transcodes/tc_*.mp4` 与源配对
+5. **现场的那次转码产物溯源未完成**：无法把 `~/.dsh-mpkg-wallpaper/transcodes/tc_*.mp4` 与源配对
    （缓存键含源 mtime；暴力枚举 0 命中）。
 6. **并列线（已由父层修掉，不再是红）**：`tools/wallpaper-lifecycle-test.mjs` 的 H4/H5（沙箱档自动降级）
    原来按旧契约断言"策略挡住 ⇒ **自动**降 compat"；而另一条线（安全审计 F5）已把 `webFrameAutoCompat`

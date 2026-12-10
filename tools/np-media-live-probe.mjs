@@ -41,7 +41,7 @@ const argv = process.argv.slice(2)
 const arg = (n, d) => { const i = argv.indexOf('--' + n); return i >= 0 && argv[i + 1] ? argv[i + 1] : d }
 const OUT = arg('out', '/tmp/np-media')
 const AUTHORITY = arg('authority', '127.0.0.1:3080')
-const WEB_FOLDER = arg('web-folder', '3646392375')       // 用户现场那个 web 壁纸（目录里有 backgroundmuisc.mp3）
+const WEB_FOLDER = arg('web-folder', '3646392375')       // 现场那个 web 壁纸（目录里有 backgroundmuisc.mp3）
 const MULTI_FOLDER = arg('multi-folder', '3580207945')   // 6 条音轨的 web 壁纸（验"曲目顺序"）
 const VIDEO_FOLDER = arg('video-folder', '3582362359')   // 用户的视频壁纸目录（mp4 内含 aac 音轨）
 const VIDEO_FILE = arg('video-file', 'Mid-Autumn Hoshino.mp4')
@@ -591,7 +591,7 @@ try {
     }
   }
 
-  /* ══════════════ J. ① 静音开/关真的改变元素（需求："开/关都听不到声音"）══════════════ */
+  /* ══════════════ J. ① 静音开/关真的改变元素（现场现象）══════════════ */
   console.log('\n== J. ① 静音开关两档：元素 muted 跟着设置走（且开关是开关、音量是电平）==')
   {
     /* 每次 reload 之后都要：①确认在放；②做**一次真实手势**（浏览器的出声限制由手势解除）。

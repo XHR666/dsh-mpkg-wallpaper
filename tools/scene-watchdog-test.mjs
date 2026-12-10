@@ -6,7 +6,7 @@
 //   T4  B1 看门狗：武装 → 信标确认；超时 → 兜底（diag 落证）；迟到首帧 → 自动恢复；旧信标不误判
 //   T5  作用域修复：applySceneViaRenderer 在桥缺席时不再 ReferenceError（此前 P0：所有场景壁纸静默回退）
 //   T6  B3 调试参数拼进壁纸 URL 且 skin0 永远进不去；B5 lowmem 透传
-//   T7  用户第 18 条：渲染器分辨率档 `&res=dpr`（常规）/ `&res=auto`（低内存）——"所有壁纸都糊"的根因
+//   T7  该项：渲染器分辨率档 `&res=dpr`（常规）/ `&res=auto`（低内存）——"所有壁纸都糊"的根因
 import { loadPlugin } from './_stub.mjs'
 import fs from 'node:fs'
 
@@ -154,7 +154,7 @@ eq(r2, true, '桥存在时返回 true')
 ok(!!iframeEv2 && String(iframeEv2.url).indexOf('lowmem=1') >= 0, '低内存设备 → &lowmem=1 透传（B5）')
 ok(!!iframeEv2 && iframeEv2.lowmem === true, 'diag 记录 lowmem 标记')
 
-/* ---------- T7 用户第 18 条：渲染器分辨率档（全局"糊"的根因） ---------- */
+/* ---------- T7 该项：渲染器分辨率档（全局"糊"的根因） ---------- */
 // 根因：渲染器 `?res=` 缺省 = **固定 1920×1080**，而插件此前一个分辨率参数都不发 ⇒ 物理像素超
 // 1920×1080 的屏幕（2× DPR / 2560 / 4K）上画布被 CSS 放大，全屏也不重算 = "所有壁纸都糊，全屏也一样"。
 // 修法：场景帧显式要活档位 `&res=dpr`（画布 = 画布盒 × 设备 DPR，resize/DPR/全屏即重算），

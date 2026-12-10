@@ -1,7 +1,6 @@
 # 系统媒体会话（服务端半边）—— 契约、取证、接线与诚实清单
 
-①(MEDIA-1 2026-09-19 用户第 1 条「Now playing 显示的应该是**真实正在播放的歌**，不是只有测试台
-自己的播放器状态」) 本文是 `lib/media-session.js` + `tools/media-session-test.mjs` 的设计文档。
+①(MEDIA-1 2026-09-19 该项) 本文是 `lib/media-session.js` + `tools/media-session-test.mjs` 的设计文档。
 
 **一句话**：本模块从操作系统拿「现在在放什么」（曲名/艺术家/专辑/封面/进度/播放状态）并能下发
 播放控制，作为 NP 控件（`lib/now-playing.js`）将来接「真实系统媒体」的**服务端半边**。

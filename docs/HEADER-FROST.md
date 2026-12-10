@@ -53,7 +53,7 @@
 | 位置（修复后行号会漂） | 规则 | 后果 |
 | --- | --- | --- |
 | `buildCss()` headerFrosted 块的 `.wSkVaW_header { background-color: …; }` | 原本带 `border-bottom: 1px solid transparent !important;` | 基础档（任何配置）都把宿主下描边抹成透明 |
-| 同函数 `if (headerBg && !headerBlur)` 分支（"透出壁纸且不磨砂"，**用户真机命中的就是这条**） | 原本也带同一条 | 同上，且优先级更高 |
+| 同函数 `if (headerBg && !headerBlur)` 分支（"透出壁纸且不磨砂"，**现场命中的就是这条**） | 原本也带同一条 | 同上，且优先级更高 |
 
 两条**已全部删除**：本插件只改 `background-color`，描边一律交还宿主
 （亮色 `1px solid rgba(19,45,83,.26)` / 暗色 `rgba(148,180,220,.32)`；悬浮态圆角外框的下边也随之恢复）。

@@ -24,7 +24,7 @@
 //
 // 运行：node tools/audio-bus-test.mjs       （全过输出 ALL PASS，退出码 0）
 //
-// ⑭(2026-09-23 静音/卡顿轮补的组)：用户现场「静音是开着的，音频毫无规律地响一段/响一下，而且卡卡的」
+// ⑭(2026-09-23 静音/卡顿轮补的组)：该项
 //   诊断结论 = **周期重压本身有副作用**（不是"静音没生效"）。L/M/N/V 四组就是这条结论的门禁：
 //     L 周期动作**幂等**（同一状态连跑 12 拍：0 节点创建/连接/断开、0 suspend/resume、0 参数写、
 //       0 元素写、0 帧重入、0 全文档扫描）+ 幂等不等于放弃（新声源仍被压住）
@@ -755,7 +755,7 @@ console.log('\n== N dispose()：定时器 / 监听 / 钩子全清（旧实现全
   ok('N7 dispose 之后再装：只有**一个**活动的 750ms 定时器（不叠加）',
     S.win.__activeTimers().filter((t) => t[1] === 750).length === 1 && bus2 !== S.bus && bus2.report().disposed === false,
     JSON.stringify(S.win.__activeTimers().map((t) => t[1])))
-  /* 解除静音只撤销**我们自己按的**（别人的静音不许被抬起来 —— 用户现场：NP 明明静音却出声） */
+  /* 解除静音只撤销**我们自己按的**（别人的静音不许被抬起来 —— 现场：NP 明明静音却出声） */
   const C2 = mkClasses()
   const elOurs = new C2.FakeMediaElement('ours.mp3'); const elTheirs = new C2.FakeMediaElement('theirs.mp3')
   elTheirs.muted = true                              // 别人（NP/作者）自己静的

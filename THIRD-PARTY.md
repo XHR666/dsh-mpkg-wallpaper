@@ -112,7 +112,7 @@ db50361cfd3d860602ddc2ff8bd1b6567ff01f471df1eccb60b3bcbfbbb0cd08  lib/liquid-gla
 | 机器断言 | `node tools/web-wallpaper-test.mjs` 的 D4/D5（参考未 vendored、SPDX=MIT、API 名单一致、差异项在文档里可查、`WEB_SHIM_REFERENCE.copied` 登记照抄出处）、E13（交互合成的帧内行为）、F1（注释剥离后 grep：无 GPL-2.0-only 项目派生标识符、无 GPL 许可文本）与 **①(WP-1) H/I/J/K/L 段**（存储 facade / 主音量 / CSP 照抄判定 / 路由端到端 / 真语料计数） |
 | 明确未借用 | `Aromatic05/wallpaper-engine-renderer`、`waywallen/open-wallpaper-engine`、`catsout/wallpaper-scene-renderer`（GPL-2.0-only，一律不借） |
 
-### 2.1 交互注入（2026-09-16，用户第 11 条）——仍属"参照语义、未复制代码"
+### 2.1 交互注入（2026-09-16，该项）——仍属"参照语义、未复制代码"
 
 | 项 | 内容 |
 |---|---|
@@ -134,7 +134,7 @@ db50361cfd3d860602ddc2ff8bd1b6567ff01f471df1eccb60b3bcbfbbb0cd08  lib/liquid-gla
 
 ---
 
-## 4. 选择器（选择文件夹 / 选择文件）：**仅参考**成熟实现的滚动/键盘契约，未复制代码（2026-09-17，用户第 13 条）
+## 4. 选择器（选择文件夹 / 选择文件）：**仅参考**成熟实现的滚动/键盘契约，未复制代码（2026-09-17，该项）
 
 | 项 | 内容 |
 |---|---|
@@ -177,7 +177,7 @@ db50361cfd3d860602ddc2ff8bd1b6567ff01f471df1eccb60b3bcbfbbb0cd08  lib/liquid-gla
 
 ## 6. ①(NP-1 2026-09-19) Now playing 组件：**Bencho（MIT）逐行移植**（含注释原文）
 
-> 用户第 1 条要求「now playing 挂载到 dsh 设置上面 有一个开关启用是否挂载 左边栏收起就隐藏」。
+> 该项。
 > 组件本体不是本仓库原创：它是 **Bencho** 的 "Now playing"，用户已确认来源与许可（**MIT**，
 > `bencho.dev/licence`），并明确要求**连注释一起保留** ——
 > 用户原话：「它们解释了这些数字为什么是这个值，也是这份代码值得照抄而不是重写的主要原因」。

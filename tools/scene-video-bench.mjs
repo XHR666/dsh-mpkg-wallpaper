@@ -1,4 +1,4 @@
-// tools/scene-video-bench.mjs —— 用户第 1 条反馈 ⑥c 的计时台：`ensureSceneVideo` 改前/改后
+// tools/scene-video-bench.mjs —— 该项反馈 ⑥c 的计时台：`ensureSceneVideo` 改前/改后
 //
 // 这条路径为什么关键：client.js `applySceneWallpaper` 会 **await `checkSceneVideo(key)`**
 // （→ 宿主 `/custom-scene-video-check` → `ensureSceneVideo`）**之后**才决定走静态帧还是内嵌视频——

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// tools/transcode-limit-test.mjs —— 用户第 1 条（2026-09-17）的**资源占用 / 误判转码**回归
+// tools/transcode-limit-test.mjs —— 该项（2026-09-17）的**资源占用 / 误判转码**回归
 //
 // 需求与现场：
 //   "我现在并没有使用视频转码，我用的是 video 类的 mpkg，然后解码帧率无上限，

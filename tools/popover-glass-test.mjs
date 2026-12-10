@@ -131,7 +131,7 @@ ok('M3 Token 用量 / 会话统计（role=dialog）仍走宿主面板白底，�
    必须先删掉断言并写明理由 —— 让"改坏"必须是一次显式决定，而不是顺手）。 */
 ok('M4 目标条（nLMEza_bar）不在我们的任何 CSS/JS 里（口径：它现在就是要的效果）',
   !/nLMEza/.test(CLIENT))
-/* ①(2026-10-09 用户第三批第 2 项：'会话统计和 token 用量的地方，它的模糊好像也是没有生效的')
+/* ①(2026-10-09 上下文用量处的模糊没有生效)
    ⇒ 这是**显式决定**要接管：真机读数原本是 bg=rgb(255,255,255)（不透明）⇒ 宿主自带 blur(40px)
    一点都看不见；现在换成霜化底（--mpw-surface-panel-frost 80%）+ 常量 blur(11px)。
    断言随之改向：钉**新**行为（这两块必须走霜化表面），而不是"零接管"。 */
@@ -170,7 +170,7 @@ ok('M7 子智能体会话树只补模糊、不补底（ZKlsPq_menu 进模糊规�
   /html body :is\(\$\{popTreeSel\}\)/.test(CLIENT)
   && /html body :is\(\$\{popSurfaceSel\}\):not\(\[data-menu-material\]\):not\(\[data-trigger-menu\]\) \{/.test(CLIENT)
   && !/popSurfaceCss = \(popAlphaUserSet[\s\S]{0,400}popTreeSel/.test(CLIENT))
-/* ③(2026-10-10 真机层次读数定案) 用户："外面的圆角那圈模糊正常，里面有一个直角的矩形又是白的"。
+/* ③(2026-10-10 真机层次读数定案) 现场现象。
    读数为证：宿主 material 菜单里 `._7KE1Ra_groups[role="menu"]` 是 **radius 0** 的滚动容器，
    而我们那条 `[role="menu"]` 弹层规则把 blur 打在了它身上 ⇒ 它把身后的 58% 白底在方形区域内
    又糊一遍。修法：外层已是 material 外壳时，内层容器统一打 data-mpw-menu-inner，并从

@@ -447,7 +447,7 @@ function runAqua(section, text) {
    病：`--mpw-surface-pop: rgba(var(--mpw-chrome-bg, 255,255,255), 0.94)` —— 而
    `--mpw-chrome-bg` 早已改成**颜色**（`var(--dsw-specific-sidebar-fill)`）而不是三元组 ⇒
    解析成 `rgba(var(--dsw-…), .94)` 属非法值，整条声明在 computed-value 阶段被**静默丢弃**
-   ⇒ 所有弹层"只有模糊、没有底"（用户第 3 条「完全透明、文字重叠」的真根因，探针在真机
+   ⇒ 所有弹层"只有模糊、没有底"（该项的真根因，探针在真机
    Firefox 里逐条验过：非法形态 computed = rgba(0,0,0,0)）。
    判据：产物里凡出现 `rgba(var(--mpw-X), …)`，被引用的 `--mpw-X` 必须是**三元组**（`r,g,b`）；
    否则判红并指出是哪一枚 token。
@@ -466,7 +466,7 @@ function runAqua(section, text) {
   }
   ok('F8 没有"引用了非三元组 token 的 rgba(var(--mpw-…))"——这类值会被浏览器静默丢弃（弹层"只有模糊没有底"的真根因）',
     bad.length === 0, JSON.stringify([...new Set(bad)]))
-  ok('F8c 弹层表面选择器排除了菜单的内层滚动视口（[class*="_viewport"]）——否则父 _menu 与子 _viewport 两层同时命中，真机实测底部两层 0.94 叠加、模糊也叠两层（用户第 3 条①指令菜单）',
+  ok('F8c 弹层表面选择器排除了菜单的内层滚动视口（[class*="_viewport"]）——否则父 _menu 与子 _viewport 两层同时命中，真机实测底部两层 0.94 叠加、模糊也叠两层（该项①指令菜单）',
     /POP_NOT = `[^`]*_viewport/.test(SRC), '')
   ok('F8b 弹层表面与右栏整块表面都是合法颜色表达式（color-mix / 具体色），不是 rgba(var(…))',
     /--mpw-surface-pop:\s*color-mix\(/.test(flat) && /--mpw-surface-rs-full:\s*color-mix\(/.test(flat))

@@ -1,6 +1,6 @@
 # TRANSCODE-RESOURCE.md —— 视频壁纸转码的「必要性 / 资源上限 / 可观测」
 
-> 起因（用户第 1 条，2026-09-17）：
+> 起因（该项，2026-09-17）：
 > 「我现在并没有使用视频转码，我用的是 **video 类的 mpkg**，然后**解码帧率无上限**，
 > **分辨率也是原始分辨率**，什么都没调。你看一下这是不是 bug。」
 > 实测现场：一个 `ffmpeg -threads 1 -filter_threads 1 … -i ~/.dsh-mpkg-wallpaper/transcodes/src_1789….bin`

@@ -100,7 +100,7 @@ export function videoTexRefShared(obj) {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════════
- * ①(P-141 2026-09-19 用户第 ⑧ 项续) **SceneScript API 缺口收口（8 类 / 8 个包）**
+ * ①(P-141 2026-09-19 SceneScript 缺口续) **SceneScript API 缺口收口（8 类 / 8 个包）**
  *
  * 背景：P-137 把 `thisLayer.size` 一类缺口清零后，全语料同族扫描（`tests/script-runtime-errors-test.mjs`
  *   的 S5）还剩 **8 个包**，全部在作者脚本的**第 1 帧**就抛，形态是"某个官方成员还没实现"：
@@ -1740,7 +1740,7 @@ function makeOwnerRef() {
       clicked: false,
     }, cur), LAYER_REF_MEMBER_ACCESSORS);
   };
-  /* ①(P-137 2026-09-19 用户第 8 项) `thisLayer.size` / `thisObject.size`：**上一次缺失的读取器**
+  /* ①(P-137 2026-09-19 该项) `thisLayer.size` / `thisObject.size`：**上一次缺失的读取器**
    *
    * ── 现场（真机手动上报，`$MPW_ROOT/reports/r<ts>.json`）────────────────────────────────
    *   · `r1789751541247.json` 包 3327063360：`subsystems.scriptErrs = ["update:Cannot read

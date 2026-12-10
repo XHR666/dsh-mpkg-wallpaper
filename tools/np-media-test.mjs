@@ -326,7 +326,7 @@ console.log('\n== A. npAudioScope / 两条宿主路由：壁纸目录到底在�
   ok('A9b2 trackUrl：library **有子目录** ⇒ /library-web/<ltoken>/<逐段编码>（prefix 路由同样支持嵌套）',
     T.trackUrl({ mpkgKey: 'library|tok1' }, 'assets/a/b.ogg') === '/api/mpkg-wallpaper/library-web/tok1/assets/a/b.ogg',
     T.trackUrl({ mpkgKey: 'library|tok1' }, 'assets/a/b.ogg'))
-  ok('A10 真机那一串（用户现场）：web 壁纸的 scanUrl 是 custom 路由，不是 library（旧写法拼成 library ⇒ 404 ⇒ 恒 0 条）',
+  ok('A10 真机那一串（现场）：web 壁纸的 scanUrl 是 custom 路由，不是 library（旧写法拼成 library ⇒ 404 ⇒ 恒 0 条）',
     T.scanUrl(SEC_WEB).indexOf('/custom-scene-audio?refs=0&folder=3646392375') > 0, T.scanUrl(SEC_WEB))
 }
 
@@ -987,7 +987,7 @@ const MUTS = [
   {
     id: 'prev-next-collapse-to-restart', expect: 'C', file: 'client',
     why: '①(NP-3) 把"上一首/下一首"改回"回到开头"（旧写法 op=restart 只把 currentTime 归零）'
-      + '⇒ 曲目顺序语义消失（用户现场第 3/7 条）',
+      + '⇒ 曲目顺序语义消失（现场）',
     /* ①(NP-4)：NP-4 在那一行外面包了一层"记 did"（`did = npStepTrack(...) ? ... : ...`），
        注入点跟着更新 —— 判据本身没变（把"按清单换曲"改回"什么都不做"）。 */
     mut: (s) => s.replace("did = npStepTrack(op === \"next\" ? 1 : -1, true) ? \"step\" : \"step(nolist)\";",
@@ -1024,7 +1024,7 @@ const MUTS = [
     id: 'renderer-audio-policy-not-resent-after-reload', expect: 'D', file: 'client',
     why: '①(任务 ㉑) 把"帧重载（`contentWindow` 换了）⇒ 即使值相同也重发"那半条判据删掉'
       + '（`stale = !prev || prev.win !== cw` → `stale = !prev`）⇒ **刷新之后新文档收不到静音策略**，'
-      + '壁纸又开始出声（需求："网页刚刷新之后…还是会有声音"）',
+      + '壁纸又开始出声（现场现象）',
     mut: (s) => s.replace('const stale = !prev || prev.win !== cw;', 'const stale = !prev;'),
   },
   {

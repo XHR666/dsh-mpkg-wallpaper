@@ -760,7 +760,7 @@ console.log('\n== L. A 交互音/角色语音从播放器清单里排除（分�
   const tracks = files.map((f) => ({ path: f, size: 10, mime: 'audio/ogg' }))
   const f1 = L.filterVoiceTracks(tracks, table, 'auto')
   const keptNames = f1.tracks.map((t) => t.path)
-  ok('L6 auto 模式：清单里**不含**任何被判为交互音的文件（用户第 A 条）', !keptNames.some((n) => /^(1-1|2)\.wav/.test(n)) && keptNames.includes('BGM.wav'), JSON.stringify(keptNames))
+  ok('L6 auto 模式：清单里**不含**任何被判为交互音的文件（该项）', !keptNames.some((n) => /^(1-1|2)\.wav/.test(n)) && keptNames.includes('BGM.wav'), JSON.stringify(keptNames))
   ok('L7 auto 模式：unknown 保留（宁可多一条，也不擅自把用户的声音丢掉）', keptNames.includes('mystery.dat.ogg'), JSON.stringify(keptNames))
   const f2 = L.filterVoiceTracks(tracks, table, 'drop')
   ok('L8 ?npvoice=drop：unknown 也丢（用户可覆盖）', !f2.tracks.map((t) => t.path).includes('mystery.dat.ogg'), JSON.stringify(f2.tracks.map((t) => t.path)))
@@ -904,7 +904,7 @@ console.log('\n== P. C2 音频审计（play/volume/muted/Audio/AudioContext + is
 {
   const { L } = boot({ settings: { enabled: true, npNowPlaying: true, mute: false } })
   ok('P1 审计缺省装好（`?npaudit=0` 才关）', L.auditOn() === true)
-  // 造一个"已从 DOM 摘除但仍在播"的元素（用户现场第一嫌疑）
+  // 造一个"已从 DOM 摘除但仍在播"的元素（现场第一嫌疑）
   const el = mkNode('audio', 'ghostMedia'); el.id = 'ghost'
   el.paused = false; el.muted = false; el.volume = 0.33
   el.currentTime = 12.5
@@ -1142,8 +1142,9 @@ const MUTATIONS = [
   { id: 'thumb-no-web-candidates', expect: 'D', why: 'web 档的预览候选链被删掉（修前形态：预览框什么都没有）', mut: (s) => s.replace('for (const name of ["preview.gif", "preview.jpg", "preview.png", "preview.webp", "preview.jpeg", "loading.webp"]) {', 'for (const name of []) {') },
   { id: 'compat-selector-narrowing-removed', expect: 'E', why: 'aside 选择器退回"任何 aside 都打 sidebarCol"（修前形态）⇒ 弹层/抽屉容器吃侧栏规则', mut: (s) => s.replace(/\['aside:not\(\[role="dialog"\]\)[\s\S]*?'sidebarCol', 'sideonly', false\]/, "['aside, [data-sidebar-left]', 'sidebarCol', 'sideonly', false]") },
   { id: 'compat-js-defenses-removed', expect: 'E', why: 'JS 侧两道防线（打类前的 mpwHoldsLayer 判据 + 打类后的自愈）一起拆掉 ⇒ 只剩选择器一道（宽松宿主版本上会重新污染）', mut: (s) => s.replace('if (mpwHoldsLayer(el)) {', 'if (false) {').replace('const marked = Array.from(document.querySelectorAll("[" + MPW_SIDE_MARK_ATTR + "]"));', 'const marked = [];') },
-  { id: 'voice-classifier-off', expect: 'L', why: '交互音分类器关掉（一条都不排除）⇒ 播放器又会去放角色语音（用户第 A 条）', mut: (s) => s.replace('if (c.kind === "voice") drop.add(c.base);', 'if (false) drop.add(c.base);') },
-  { id: 'link-off-freezes-wallpaper', expect: 'M', why: '联动关闭时也去动壁纸（把"关＝冻结"写回去）⇒ 用户"暂停状态下关掉开关后壁纸动不了"', mut: (s) => s.replace("if (!linkOn) return \"none\";                   // 关：保持壁纸当下状态（用户现场那条）", "if (!linkOn) return \"pause\";") },
+  { id: 'voice-classifier-off', expect: 'L', why: '交互音分类器关掉（一条都不排除）⇒ 播放器又会去放角色语音（该项）', mut: (s) => s.replace('if (c.kind === "voice") drop.add(c.base);', 'if (false) drop.add(c.base);') },
+  // 锚点注释从「用户现场那条」改成「关时保持现状」。替换的仍是 return "none" → "pause"：关联动时不改壁纸播放状态，语义不变。
+  { id: 'link-off-freezes-wallpaper', expect: 'M', why: '联动关闭时也去动壁纸（把"关＝冻结"写回去）⇒ 关掉开关后壁纸不能再动', mut: (s) => s.replace("if (!linkOn) return \"none\";                   // 关：保持壁纸当下状态（关时保持现状）", "if (!linkOn) return \"pause\";") },
   { id: 'clear-skips-media-teardown', expect: 'F', why: '清空回到"只在 img.src 变了才清理"的旧写法 ⇒ <video> 的旧 src 留在后台继续拉流（真机复测抓到的漏项）', mut: (s) => s.replace('if (!image) {\n\t\t\t\t\ttry { img.removeAttribute("src") } catch {}', 'if (false) {\n\t\t\t\t\ttry { img.removeAttribute("src") } catch {}') },
   { id: 'clear-bg-undefined-weburl', expect: 'F', why: '清空退回 `webUrl: undefined`（= 不覆盖 + 粘性带回来）⇒ 点清除后壁纸被重新加载（修前现场）', mut: (s) => s.replace('webUrl: null, sceneKey: null }), true);', 'webUrl: undefined, sceneKey: undefined }), true);') },
   { id: 'arm-probe-ignores-okfalse', expect: 'G', why: '验活只看 r.ok（不看 {ok:false}）⇒ 真机那条 404 的 JSON 不再被判不可用', mut: (s) => s.replace("if (body && body.ok === false) return rec({ ok: false, status: status, url: u, error: String(body.error || \"\").slice(0, 120) });", '') },
@@ -1159,7 +1160,7 @@ const MUTATIONS = [
   { id: 'np-paused-written-by-internal-state', expect: 'R', why: '写入口把"我们的内部暂停"混进用户意图（忽略用户按的值、一律写成暂停）⇒ 刷新后把内部状态当意图恢复：用户按了播放，重开还是暂停', mut: (s) => s.replace('writeSection(Object.assign({}, s, { npPaused: now }), true);', 'writeSection(Object.assign({}, s, { npPaused: true }), true);') },
   { id: 'unmuted-before-gesture', expect: 'Q', why: '去掉"手势前恒 muted"（修前形态）⇒ 加载后若干秒自己从 muted 翻成可听（真机 48/48 拍的可听播放）', mut: (s) => s.replace('if (!npGestureSeen) return true;', '') },
   { id: 'link-off-freezes-whole-video', expect: 'Q', why: '联动关退回"整体暂停/禁用"（被用户判为 bug 的旧口径）⇒ 用户"关闭状态下暂停播放用不了"', mut: (s) => s.replace('} else if (vid && !link) {', '} else if (false) {') },
-  { id: 'source-change-keeps-old-audio', expect: 'O', why: '换档硬归零与早退收口**一起**退回（修前形态）⇒ 上一张壁纸的 <audio> 继续放（用户："切掉了还在放他的声音"）', mut: (s) => s.replace('if (npSrcIdPrev !== null && idNow !== npSrcIdPrev) npAudioHardReset("source-changed:" + npSrcIdPrev + "->" + idNow);', '').replace('if (npAudio && (!npAudio.paused || npAudio.getAttribute("src"))) npAudioHardReset("no-scan-url");', '') },
+  { id: 'source-change-keeps-old-audio', expect: 'O', why: '换档硬归零与早退收口**一起**退回（修前形态）⇒ 上一张壁纸的 <audio> 继续放（现场现象）', mut: (s) => s.replace('if (npSrcIdPrev !== null && idNow !== npSrcIdPrev) npAudioHardReset("source-changed:" + npSrcIdPrev + "->" + idNow);', '').replace('if (npAudio && (!npAudio.paused || npAudio.getAttribute("src"))) npAudioHardReset("no-scan-url");', '') },
   { id: 'audit-detached-flag-dropped', expect: 'P', why: '审计不再标 `connected:false`（"已摘除仍在播"抓不到）⇒ 以后同类问题又只能靠猜', mut: (s) => s.replace('connected: el.isConnected !== false,', 'connected: true,') },
   { id: 'video-teardown-no-pause', expect: 'P', why: '切离视频档退回"只 removeAttribute(src)"（规范：不会停止播放）⇒ 隐藏但仍在响', mut: (s) => s.replace('try { if (!video.paused) video.pause() } catch (e) {}\n\t\t\ttry { video.removeAttribute("src"); if (video.load) video.load() } catch (e) {}', 'try { video.removeAttribute("src") } catch (e) {}') },
   { id: 'hidden-retry-not-gated', expect: 'N', why: '起播闸门去掉 hidden 条件（修前形态）⇒ 被节流的重试定时器在后台把音频拉起来（真机"过一会儿又响一下"）', mut: (s) => s.replace('if (wallUserPaused || powPaused || npUserPausedOf(video) || npCardPaused || mpwHiddenAudioBlock()) {', 'if (wallUserPaused || powPaused || npUserPausedOf(video) || npCardPaused) {') },
