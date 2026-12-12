@@ -1,4 +1,4 @@
-// 一次性 UI 表面审计：用 playwright 连 Android WebView CDP（9222），逐处打开/悬停，采集浮层表面数据。
+// 一次性 UI 表面审计：用 playwright 连远程 CDP（9222），逐处打开/悬停，采集浮层表面数据。
 // 用法: node tools/ui-surface-audit.mjs <out.json>
 import { chromium } from 'playwright'
 import fs from 'node:fs'

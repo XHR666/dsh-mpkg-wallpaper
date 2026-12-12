@@ -25,12 +25,12 @@
 
 /** 默认值与硬上限（全部集中在这里，README-DIAGNOSTICS.md 的表要与之一致） */
 export const MPW_MULTI_DEFAULTS = {
-  MAXINST: 4,            // 设计文档 §2.1：默认 4（用户拍板）
+  MAXINST: 4,            // 设计文档 §2.1：默认 4
   HARD_MAXINST: 8,       // 设计文档 §3：浏览器上下文上限 ~8–16 ⇒ 我们硬顶到 8
   LAYOUT: 'grid',
   INSTFPS_ACTIVE: 0,     // 0 = 不限（跟随 rAF）
   INSTFPS_IDLE: 4,
-  INACTIVE: 'pause',     // 用户拍板：非当前实例**完全暂停**
+  INACTIVE: 'pause',     // 非当前实例**完全暂停**
   INSTLOG: 'active',     // 日志默认只显示 active 实例的
   DOWNGRADE_AT: 3,       // maxinst ≥ 3 → 自动降档（720p + multi-idle 粒子档）
   DOWNGRADE_RES: '720p',

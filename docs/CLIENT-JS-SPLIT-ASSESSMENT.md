@@ -21,7 +21,7 @@
 
 ## 1. 硬约束取证（宿主侧，逐行读过）
 
-宿主 `/opt/node/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-client-modules/lib/index.js`：
+宿主安装目录下的 `@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-client-modules/lib/index.js`：
 
 | # | 事实 | 位置 |
 |---|---|---|

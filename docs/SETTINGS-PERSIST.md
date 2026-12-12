@@ -17,7 +17,7 @@
 |---|---|
 | 浏览器 `localStorage['dsh.mpkg-wallpaper.v2']` | 1649 B，**`{"mpkgKey":"custom|3582362359","converted":"mp4","source":"小鸟游星野Hoshino（中秋）…"}`** |
 | 插件内存 `sectionCache`（`window.__mpwPersist.read()`） | 同上——**没有 `image`、没有 `webUrl`** |
-| 宿主磁盘 `<DATA_DIR>/settings.json`（= `/root/.dsh-mpkg-wallpaper/settings.json`，由 `PUT` 写） | 同样 **`image`/`webUrl` 都不在**（`mpkgKey:"custom|3582362359"` 在、`converted:"mp4"` 在） |
+| 宿主磁盘 `<DATA_DIR>/settings.json`（由 `PUT` 写） | 同样 **`image`/`webUrl` 都不在**（`mpkgKey:"custom|3582362359"` 在、`converted:"mp4"` 在） |
 | 真机 CSS/DOM | `#mpw-bgWrap` 存在，`getComputedStyle(wrap).display === "none"`，生成的样式表里有 `.mpw-bgWrap{display:none}` |
 | 插件自身记账 | `__mpwErrRing()` 空、`__mpwPersistFail` 无、`mpw_settings_backup` 无 ⇒ **没有任何"存不下"的留痕** |
 

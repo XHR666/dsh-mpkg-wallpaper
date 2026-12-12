@@ -1,6 +1,6 @@
 # 右侧「轮次导航条 / 时间线」变透明 —— token 判据与修法
 
-> 适用版本：DSH `0.1.5-rc.2`（前端产物 `/opt/node/lib/node_modules/@deepseek-ai/dsh/`）。
+> 适用版本：DSH `0.1.5-rc.2`（前端产物在宿主安装目录的 `@deepseek-ai/dsh/`）。
 > 回归：`node tools/frost-rail-test.mjs`（PART 1）。相关代码：`lib/client.js` → `refreshRailInk()`、
 > `buildUiCss()` 的 rail 白名单规则、`buildCss()` 里收窄后的 `--dsw-specific-sidebar-fill` 覆盖。
 

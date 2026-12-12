@@ -132,7 +132,7 @@ const settingsBytes = (() => { try { return fs.readFileSync(SETTINGS_JSON) } cat
 const customDirBytes = (() => { try { return fs.readFileSync(CUSTOMDIR_JSON) } catch { return null } })()
 const baseSec = settingsBytes ? JSON.parse(settingsBytes.toString('utf8')) : {}
 
-const pwEntry = [process.env.MPW_PLAYWRIGHT, path.join(PLUGIN, 'node_modules/playwright/index.js'), '/opt/node/lib/node_modules/playwright/index.js']
+const pwEntry = [process.env.MPW_PLAYWRIGHT, path.join(PLUGIN, 'node_modules/playwright/index.js'), path.resolve(path.dirname(process.execPath), '../lib/node_modules/playwright/index.js')]
   .filter(Boolean).find((p) => { try { return fs.statSync(p).isFile() } catch { return false } })
 if (!pwEntry) { console.log('SKIP wallpaper-lifecycle-live-probe — 找不到 playwright'); process.exit(0) }
 const pw = await import(pathToFileURL(pwEntry).href)

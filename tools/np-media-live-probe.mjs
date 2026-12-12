@@ -45,7 +45,7 @@ const WEB_FOLDER = arg('web-folder', '3646392375')       // 现场那个 web 壁
 const MULTI_FOLDER = arg('multi-folder', '3580207945')   // 6 条音轨的 web 壁纸（验"曲目顺序"）
 const VIDEO_FOLDER = arg('video-folder', '3582362359')   // 用户的视频壁纸目录（mp4 内含 aac 音轨）
 const VIDEO_FILE = arg('video-file', 'Mid-Autumn Hoshino.mp4')
-const SETTINGS_JSON = arg('settings', '/root/.dsh-mpkg-wallpaper/settings.json')
+const SETTINGS_JSON = arg('settings', path.join(os.homedir(), '.dsh-mpkg-wallpaper', 'settings.json'))
 const PLUGIN = path.resolve(import.meta.dirname, '..')
 const STORE_NAME = 'dsh.mpkg-wallpaper.v2'   // 变量名避免用 KEY：secret-scan 的 `assigned-credential-ext` 会把它误判成凭据字面量
 
@@ -116,7 +116,7 @@ const cookie = JSON.parse(fs.readFileSync(COOKIE, 'utf8'))
 let settingsBytes = null
 try { settingsBytes = fs.readFileSync(SETTINGS_JSON) } catch { console.log('note: 读不到 ' + SETTINGS_JSON + ' ⇒ 结束时只复原 localStorage') }
 
-const pwEntry = [process.env.MPW_PLAYWRIGHT, path.join(PLUGIN, 'node_modules/playwright/index.js'), '/opt/node/lib/node_modules/playwright/index.js'].filter(Boolean)
+const pwEntry = [process.env.MPW_PLAYWRIGHT, path.join(PLUGIN, 'node_modules/playwright/index.js'), path.resolve(path.dirname(process.execPath), '../lib/node_modules/playwright/index.js')].filter(Boolean)
   .find((p) => { try { return fs.statSync(p).isFile() } catch { return false } })
 if (!pwEntry) { console.log('SKIP np-media-live-probe — 找不到 playwright'); process.exit(0) }
 const pw = await import(pathToFileURL(pwEntry).href)

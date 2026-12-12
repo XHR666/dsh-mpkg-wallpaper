@@ -3340,7 +3340,7 @@ async function loadTexInner(name, opts = {}) {
     const blob = new Blob([m.video], { type: 'video/mp4' });
     const url = URL.createObjectURL(blob);
     const videoEl = document.createElement('video');
-    // 必须挂到 DOM（部分 WebView 中脱离文档的 video 不会解码/播放）
+    // 必须挂到 DOM（部分 Chromium 中脱离文档的 video 不会解码/播放）
     videoEl.style.cssText = 'position:fixed;left:0;top:0;width:2px;height:2px;opacity:0.01;pointer-events:none;z-index:-1';
     videoEl.setAttribute('playsinline', '');
     videoEl.setAttribute('webkit-playsinline', '');
@@ -5451,7 +5451,7 @@ function loadScene() {
   //   第三方参考实现（wer-ref WPSoundParser.cpp）：autoplay = visible && !startsilent（WPSceneParser.cpp:7693）；
   //   playbackmode loop(缺省)/single(播完即停)/random(播完等 randint([mintime,maxtime]) 秒换下一曲、避免同曲连播
   //   WPSoundParser.cpp:133-174)；volume = 层值 × 用户绑定（声明式绑定：volume:{user,value}，
-  //   WPSoundObject/ApplySoundPropertyValue → SetStreamVolume）。WebView 自动播放策略 → 默认不播（?audio=1 开启，
+  //   WPSoundObject/ApplySoundPropertyValue → SetStreamVolume）。Chromium 自动播放策略 → 默认不播（?audio=1 开启，
   //   首次用户手势时再尝试 play）。**每层一条流**（官方各层独立 SoundStream），不再只播第一条。
   const AUDIO_ENABLED = /[?&]audio=1/.test(location.search)
   const sceneAudio = { ctx: null, analyser: null, els: [], freq: null, started: false, vols: [] }
@@ -5873,7 +5873,7 @@ function loadScene() {
     mpwAudioApply('park:' + (want ? 'on' : 'off'))
     return true
   }
-  /** 用户手势：把"宿主还没表态"那一档解开（顶层页/Android WebView 里点一下就该有声）。 */
+  /** 用户手势：把"宿主还没表态"那一档解开（顶层页里点一下就该有声）。 */
   function mpwAudioGesture() {
     if (audioGate.gesture) return
     audioGate.gesture = true
@@ -8860,7 +8860,7 @@ function loadScene() {
     }, 3000)
   }
   // ①(2026-09-12) 自动上报：**出厂默认关闭**（2026-09-17 用户发布纪律①改，见下 4081 行）。
-  //   目的：设备(W Android WebView)上的真实状态无需用户手动复制/截图，我直接读 reports/。
+  //   目的：现场页面的真实状态无需手动复制，直接读 reports/。
   //   ⚠ 这是**测试用的自动上报**：上报会把"当前画面截图 + 日志 + 逐层诊断"POST 到本地服务器
   //   `/report`（服务端落 `reports/r<ts>.json`）。上传仓库/日常使用**不该默认替用户做这件事** ⇒
   //   只有显式 `?report=auto` 才开自动路径；手动 `🛰 立即上报` 按钮不受影响。

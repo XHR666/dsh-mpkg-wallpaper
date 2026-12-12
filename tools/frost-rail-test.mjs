@@ -230,11 +230,55 @@ if (process.argv[2] !== '--child') {
     assert(layerBad.length === 0, '[' + label + '] 全屏注入层 pointer-events:none 且 z-index < 宿主 rail(.eGxaPq_slot=7)' + (layerBad.length ? ' → ' + layerBad.join(' | ') : ''))
   }
 
+  /* 插件页顶栏的清除规则必须比会赢的标题栏表面色 / ::before 多一个插件页属性，
+     半透明底的覆盖必须出现在通用 data-mpw-hdr-translucent 规则之后。 */
+  {
+    const css = strip(build({ image: true, enabled: true, headerBg: true, headerBlur: true, unifyTint: true }))
+    const must = [
+      'html body:not([data-ds-dark-theme]) [data-plugin-panel] header.wSkVaW_header:not([data-code-block-banner]):not([data-disclosure-header])',
+      'html body[data-ds-dark-theme]:not([data-mpw-sblur-off]) [data-plugin-panel] header.wSkVaW_header',
+      'html body:not([data-mpw-hdr-blur-element]):not([data-mpw-hdr-frost-el]) header.wSkVaW_header[data-natural]:not([data-code-block-banner]):not([data-disclosure-header]):not(.wSkVaW_headerBlank):not(.wSkVaW_headerSessionless)::before',
+      'html body [data-plugin-panel] .mpw-hdrFrost',
+      'html body [data-plugin-panel] header.wSkVaW_header[data-mpw-hdr-translucent]',
+    ]
+    const missing = must.filter((s) => !css.includes(s))
+    assert(missing.length === 0, '插件页清除规则盖过标题栏表面色与磨砂伪元素' + (missing.length ? ' → 缺 ' + missing.join(' | ') : ''))
+    const genericAt = css.indexOf('html body header.wSkVaW_header[data-mpw-hdr-translucent]')
+    const pluginAt = css.indexOf('html body [data-plugin-panel] header.wSkVaW_header[data-mpw-hdr-translucent]')
+    assert(genericAt >= 0 && pluginAt > genericAt, '插件页半透明底规则写在通用标题栏半透明底之后')
+    /* 旧判据只要求插件页选择器出现，不要求它压过后面的悬浮 ::before。
+       新判据：悬浮磨砂伪元素之后必须有一条多一个插件页属性、且 backdrop-filter 为 none 的同形规则。
+       为什么：body 已有 data-mpw-hdr-frost-el、插件页上没有 .mpw-hdrFrost 时，悬浮规则会重新糊上。
+       语义保持：窗口标题栏的悬浮 ::before 仍在，只是插件页不再吃到它。 */
+    const floatRule = 'html body[data-mpw-float] header.wSkVaW_header:not(.wSkVaW_headerBlank):not(.wSkVaW_headerSessionless):not([data-code-block-banner]):not([data-disclosure-header]):not(:has(> .mpw-hdrFrost))::before'
+    const floatKill = 'html body[data-mpw-float] [data-plugin-panel] header.wSkVaW_header:not(.wSkVaW_headerBlank):not(.wSkVaW_headerSessionless):not([data-code-block-banner]):not([data-disclosure-header]):not(:has(> .mpw-hdrFrost))::before'
+    const floatAt = css.indexOf(floatRule)
+    const killAt = css.indexOf(floatKill)
+    assert(floatAt >= 0 && killAt > floatAt, '悬浮标题栏 ::before 之后有插件页清除规则')
+    /* 旧窗口 1600 字：当时选择器组较短，声明就在窗口里。
+       新窗口 3200 字：同一条规则又加了默认 ::before 的同形清除，声明被挤到后面。
+       为什么：1600 字已经读不到 content / backdrop-filter。
+       语义保持：仍要求这条规则把伪元素内容和模糊清成 none。 */
+    const killBody = css.slice(killAt, killAt + 3200)
+    assert(/backdrop-filter:\s*none/.test(killBody) && /content:\s*none/.test(killBody), '插件页悬浮覆盖把伪元素模糊清掉')
+    assert(css.includes('header.wSkVaW_header[data-mpw-plugin-chrome]'), '只靠页头子节点认出的 header 有样式标记')
+    /* 旧清除只多了 data-mpw-plugin-chrome，特异性低于默认标题栏 ::before。
+       新断言：同一串 :not 再加这枚标记，并且出现在默认模糊规则之后。
+       为什么：非悬浮、没有元素层时，只靠页头子节点的顶栏仍会被默认伪元素糊上。
+       语义保持：窗口标题栏的默认 ::before 仍在。 */
+    const defRule = 'html body:not([data-mpw-hdr-blur-element]):not([data-mpw-hdr-frost-el]) header.wSkVaW_header:not([data-code-block-banner]):not([data-disclosure-header]):not(.wSkVaW_headerBlank):not(.wSkVaW_headerSessionless)::before'
+    const chromeKill = 'html body:not([data-mpw-hdr-blur-element]):not([data-mpw-hdr-frost-el]) header.wSkVaW_header[data-mpw-plugin-chrome]:not([data-code-block-banner]):not([data-disclosure-header]):not(.wSkVaW_headerBlank):not(.wSkVaW_headerSessionless)::before'
+    assert(css.indexOf(defRule) >= 0 && css.indexOf(chromeKill) > css.indexOf(defRule), '只靠页头标记的顶栏清除压过默认标题栏 ::before')
+    const elemRule = 'html body[data-mpw-hdr-blur-element]:not([data-mpw-sblur-off]) header.wSkVaW_header:not([data-code-block-banner]):not([data-disclosure-header])'
+    const elemKill = 'html body[data-mpw-hdr-blur-element]:not([data-mpw-sblur-off]) [data-plugin-panel] header.wSkVaW_header:not([data-code-block-banner]):not([data-disclosure-header])'
+    assert(css.indexOf(elemRule) >= 0 && css.indexOf(elemKill) > css.indexOf(elemRule), '本体模糊对照规则之后有插件页清除')
+  }
+
   /* ══════════════════════════════════════════════════════════════════
      PART 2 —— bug②：磨砂注入链的假 DOM 断言（子进程跑，避免 __ModuleLoader__ 复用）
      ══════════════════════════════════════════════════════════════════ */
   console.log('\n== PART 2: 标题栏磨砂注入链（假 DOM）==')
-  const scenarios = ['default', 'off', 'legacy-off', 'legacy-on', 'pseudo', 'no-header', 'no-wallpaper', 'broken-scope', 'fade-sweep', 'fade-sweep-before', 'remount', 'remount-before']
+  const scenarios = ['default', 'off', 'legacy-off', 'legacy-on', 'pseudo', 'no-header', 'no-wallpaper', 'broken-scope', 'fade-sweep', 'fade-sweep-before', 'remount', 'remount-before', 'plugin-chrome']
   for (const sc of scenarios) {
     let out = ''
     try {
@@ -515,6 +559,20 @@ function checkScenario(sc, r) {
     t('（对照）修复前：顶栏重建后磨砂层**没有**回来（证明断言有分辨力）', rm.recovered === false)
     t('（对照）修复前：没有观察器触发（hits=0 且 fastHits=0）', rm.hits === 0 && rm.fastHits === 0)
   }
+  /* 旧判据只经 querySelector 看见第一枚 header，插件页跳过在桩上不会执行。
+     新判据：插件页 header 排在前面，磨砂只许落在后面那枚窗口标题栏，插件页上预插的层必须被清掉。
+     为什么：删掉 mpwPluginChromeHeader 时，前面那枚会吃掉注入，本条变红。
+     语义保持：窗口标题栏仍注入，插件页不留 .mpw-hdrFrost / data-mpw-hdr-translucent。 */
+  if (sc === 'plugin-chrome') {
+    const pc = r.pluginChrome || {}
+    t('磨砂层在窗口标题栏上', pc.windowHasFrost === true && r.state.injected === true)
+    t('findHostHeader 选中的是窗口标题栏，不是插件页', pc.windowIsHost === true)
+    t('data-plugin-panel 里的 header 没有磨砂层', pc.pluginHasFrost === false)
+    t('data-plugin-bar 里预插的磨砂层被清掉', pc.barHasFrost === false)
+    t('只有 data-plugin-header-part 的 header 上预插的磨砂层被清掉', pc.lateHasFrost === false)
+    t('插件页 header 没有 data-mpw-hdr-translucent', pc.pluginTranslucent === false && pc.lateTranslucent === false && pc.barTranslucent === false)
+    t('3s 早退之前仍会清掉插件页上后插入的磨砂层', pc.tickCleared === true && pc.windowHasFrost === true)
+  }
 }
 
 /* ══════════════════════════════════════════════════════════════════
@@ -584,6 +642,7 @@ async function runChild(sc) {
     remount: { settings: { enabled: true, image: true, unifyTint: true, unifyAmount: 30 }, search: '' },
     // 反向对照：把"挂自愈观察器"那一行从源码里删掉（= 修复前的旧行为）⇒ 断言必须变红
     'remount-before': { settings: { enabled: true, image: true, unifyTint: true, unifyAmount: 30 }, search: '', revertRemount: true },
+    'plugin-chrome': { settings: { enabled: true, image: true, unifyTint: true, unifyAmount: 30 }, search: '' },
   }[sc]
 
   let clientPath = CLIENT
@@ -685,7 +744,15 @@ async function runChild(sc) {
     querySelector(sel) {
       const m = /^:scope\s*>\s*\.([\w-]+)$/.exec(sel)
       if (m) return this.children.find((c) => String(c.className).split(/\s+/).includes(m[1])) || null
-      return null
+      const walk = (n) => {
+        for (const c of (n.children || [])) {
+          try { if (matchSel(c, sel)) return c } catch (e) {}
+          const inner = walk(c)
+          if (inner) return inner
+        }
+        return null
+      }
+      try { return walk(this) } catch (e) { return null }
     }
     querySelectorAll() { return [] }
     getBoundingClientRect() { return { x: 0, y: 0, width: 1200, height: 48, top: 0, left: 0, right: 1200, bottom: 48 } }
@@ -791,6 +858,29 @@ async function runChild(sc) {
   const body = new FakeEl('body', '')
   const html = new FakeEl('html', '')
   const noHeader = sc === 'no-header'
+  /* 插件页 header 排在窗口标题栏前面。querySelectorAll 按这个顺序返回，
+     跳过逻辑没生效时磨砂会落在前面那枚上。 */
+  let pluginRoot = null, pluginHdr = null, barHdr = null, lateHdr = null
+  if (sc === 'plugin-chrome') {
+    pluginRoot = new FakeEl('section', '')
+    pluginRoot.setAttribute('data-plugin-panel', '')
+    pluginHdr = new FakeEl('header', 'wSkVaW_header')
+    const part = new FakeEl('div', '')
+    part.setAttribute('data-plugin-header-part', '')
+    pluginHdr.appendChild(part)
+    pluginRoot.appendChild(pluginHdr)
+    const bar = new FakeEl('div', '')
+    bar.setAttribute('data-plugin-bar', '')
+    barHdr = new FakeEl('header', 'wSkVaW_header')
+    barHdr.appendChild(new FakeEl('div', 'mpw-hdrFrost'))
+    bar.appendChild(barHdr)
+    pluginRoot.appendChild(bar)
+    lateHdr = new FakeEl('header', 'wSkVaW_header')
+    const part2 = new FakeEl('span', '')
+    part2.setAttribute('data-plugin-header-part', '')
+    lateHdr.appendChild(new FakeEl('div', 'mpw-hdrFrost'))
+    lateHdr.appendChild(part2)
+  }
   /* ①(2026-09-17 切会话磨砂消失 bug) 重挂载场景的装置：真机结构 = 稳定容器 > 顶栏
      （`div[data-slot="main.conversation"] > header.wSkVaW_header`；真机实测切会话时顶栏换新、
      容器不换 ⇒ 观察器就挂在容器上）。 */
@@ -842,9 +932,26 @@ async function runChild(sc) {
      故意做成 absolute + bottom:0 —— 修复前的"整片兜底"会把它内联 display:none（误伤宿主/他插件）。 */
   const tpPanel = new FakeEl('div', 'someVendor_panel')
   const tpFade = new FakeEl('div', 'someVendor_fadeBottom'); tpFade.__tpFade = true; tpPanel.appendChild(tpFade)
+  /* 旧夹具：除 fade 外 querySelectorAll 恒为 []，findHostHeader 靠 querySelector 回退。
+     新夹具：按节点顺序返回匹配项。为什么：空列表回退会让插件页跳过永远测不到。
+     语义保持：没有插件页时，窗口标题栏仍是唯一命中。 */
   globalThis.document.querySelectorAll = (sel) => {
     if (/\[class\*="fade"\]/.test(sel)) return [railScroller, sidebarFade, tpFade]
-    return []
+    const hits = []
+    const seen = new Set()
+    const consider = (el) => {
+      if (!el || seen.has(el) || el.nodeType !== 1) return
+      seen.add(el)
+      try { if (matchSel(el, sel)) hits.push(el) } catch (e) {}
+    }
+    const walk = (n) => { consider(n); for (const c of (n && n.children) || []) walk(c) }
+    if (!noHeader) {
+      if (lateHdr) walk(lateHdr)
+      if (pluginRoot) walk(pluginRoot)
+      if (convRoot) walk(convRoot)
+      consider(globalThis.__hdrNow)
+    }
+    return hits
   }
   let sweepResult = null
   try { sweepResult = globalThis.__mpwFadeSweepProbe ? globalThis.__mpwFadeSweepProbe() : 'no-probe' } catch (e) { sweepResult = 'throw:' + (e && e.message) }
@@ -894,6 +1001,13 @@ async function runChild(sc) {
     }
   }
 
+  let tickCleared = null
+  if (sc === 'plugin-chrome' && lateHdr) {
+    lateHdr.insertBefore(new FakeEl('div', 'mpw-hdrFrost'), lateHdr.firstChild)
+    T.sync(true)
+    tickCleared = !lateHdr.querySelector(':scope > .mpw-hdrFrost')
+  }
+  const hasFrost = (node) => !!(node && node.querySelector(':scope > .mpw-hdrFrost'))
   const collected = (() => { try { return T.collect() } catch { return null } })()
   console.log('__RESULT__' + JSON.stringify({
     syncOk: !!(syncRes && syncRes.ok),
@@ -920,5 +1034,16 @@ async function runChild(sc) {
     // ①(2026-09-17 切会话磨砂消失 bug) 自愈观察器现场 + 重挂载恢复结果
     watch: (() => { try { return T.watch ? T.watch() : null } catch { return null } })(),
     remount: remountOut,
+    pluginChrome: sc === 'plugin-chrome' ? {
+      windowHasFrost: hasFrost(hdr),
+      windowIsHost: T.headerEl() === hdr,
+      pluginHasFrost: hasFrost(pluginHdr),
+      barHasFrost: hasFrost(barHdr),
+      lateHasFrost: hasFrost(lateHdr),
+      pluginTranslucent: !!(pluginHdr && pluginHdr.hasAttribute('data-mpw-hdr-translucent')),
+      barTranslucent: !!(barHdr && barHdr.hasAttribute('data-mpw-hdr-translucent')),
+      lateTranslucent: !!(lateHdr && lateHdr.hasAttribute('data-mpw-hdr-translucent')),
+      tickCleared,
+    } : null,
   }))
 }

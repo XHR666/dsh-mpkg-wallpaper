@@ -134,7 +134,7 @@ const COOKIE = path.join(OUT, 'cookie.json')
 execFileSync(process.execPath, [path.join(PLUGIN, 'tools', 'hdr-probe-mint-cookie.mjs'), '--authority', AUTHORITY, '--out', COOKIE], { stdio: 'inherit' })
 const cookie = JSON.parse(fs.readFileSync(COOKIE, 'utf8'))
 
-const pwEntry = [process.env.MPW_PLAYWRIGHT, path.join(PLUGIN, 'node_modules/playwright/index.js'), '/opt/node/lib/node_modules/playwright/index.js'].filter(Boolean)
+const pwEntry = [process.env.MPW_PLAYWRIGHT, path.join(PLUGIN, 'node_modules/playwright/index.js'), path.resolve(path.dirname(process.execPath), '../lib/node_modules/playwright/index.js')].filter(Boolean)
   .find((x) => { try { return fs.statSync(x).isFile() } catch { return false } })
 if (!pwEntry) { console.log('SKIP np-axis-live-probe — 找不到 playwright'); process.exit(0) }
 const pw = await import(pathToFileURL(pwEntry).href)

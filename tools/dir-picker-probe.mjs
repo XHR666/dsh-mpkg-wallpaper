@@ -20,6 +20,7 @@
  * 用法: node tools/dir-picker-probe.mjs [--headed] [--no-ab] [--url http://127.0.0.1:3080/]
  */
 import fs from 'node:fs'
+import os from 'node:os'
 import path from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
@@ -259,12 +260,13 @@ try {
   //    宿主对客户端模块是有 HTTP 缓存的，若先加载新代码再换文件 + reload，浏览器会直接用缓存
   //    ⇒ before 阶段实际测的还是新代码（第一轮实测踩到的坑，证据见 probe-out/*.json 的 cls 字段）。
   const beforeClient = arg('before-client', '/tmp/dirpick-before-client.js')
-  const PROFILE_CLIENT = '/root/.dsh/profiles/web/node_modules/dsh-mpkg-wallpaper/lib/client.js'
+  const PROFILE_WEB = path.join(os.homedir(), '.dsh', 'profiles', 'web')
+  const PROFILE_CLIENT = path.join(PROFILE_WEB, 'node_modules', 'dsh-mpkg-wallpaper', 'lib', 'client.js')
   const HAVE_BEFORE = !NO_AB && fs.existsSync(beforeClient)
   if (HAVE_BEFORE) {
     try {
       fs.copyFileSync(beforeClient, PROFILE_CLIENT)
-      fs.utimesSync('/root/.dsh/profiles/web/cordis.patch.yml', new Date(), new Date())
+      fs.utimesSync(path.join(PROFILE_WEB, 'cordis.patch.yml'), new Date(), new Date())
       say('before 阶段：已把旧实现装回 profile（md5 ' + execFileSync('md5sum', [beforeClient], { encoding: 'utf8' }).split(' ')[0] + '）')
     } catch (e) { say('  ⚠ before 装回失败: ' + String(e && e.message || e)) }
   }

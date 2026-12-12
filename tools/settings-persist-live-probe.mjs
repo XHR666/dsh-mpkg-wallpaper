@@ -22,6 +22,7 @@
  * ⚠ 这是**真机探针**，不进默认门禁（秒级判据不该依赖用户 DSH 在不在）。
  */
 import fs from 'node:fs'
+import os from 'node:os'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { execFileSync } from 'node:child_process'
@@ -31,7 +32,7 @@ const argv = process.argv.slice(2)
 const arg = (n, d) => { const i = argv.indexOf('--' + n); return i >= 0 && argv[i + 1] ? argv[i + 1] : d }
 const OUT = arg('out', '/tmp/mpw-settings-persist')
 const AUTHORITY = arg('authority', '127.0.0.1:3080')
-const SETTINGS_JSON = arg('settings', path.join(process.env.HOME || '/root', '.dsh-mpkg-wallpaper', 'settings.json'))
+const SETTINGS_JSON = arg('settings', path.join(os.homedir(), '.dsh-mpkg-wallpaper', 'settings.json'))
 const SAVE_TOGGLE = arg('save-toggle', '')   // 例：--save-toggle fontColorGray ⇒ 走一轮"无关开关保存"
 const PLUGIN = path.resolve(import.meta.dirname, '..')
 const STORE_NAME = 'dsh.mpkg-wallpaper.v2'
@@ -61,7 +62,7 @@ const cookie = JSON.parse(fs.readFileSync(COOKIE, 'utf8'))
 const hostBefore = readHost()
 const settingsBytes = (() => { try { return fs.readFileSync(SETTINGS_JSON) } catch { return null } })()
 
-const pwEntry = [process.env.MPW_PLAYWRIGHT, path.join(PLUGIN, 'node_modules/playwright/index.js'), '/opt/node/lib/node_modules/playwright/index.js'].filter(Boolean)
+const pwEntry = [process.env.MPW_PLAYWRIGHT, path.join(PLUGIN, 'node_modules/playwright/index.js'), path.resolve(path.dirname(process.execPath), '../lib/node_modules/playwright/index.js')].filter(Boolean)
   .find((p) => { try { return fs.statSync(p).isFile() } catch { return false } })
 if (!pwEntry) { console.log('SKIP settings-persist-live-probe — 找不到 playwright'); process.exit(0) }
 const pw = await import(pathToFileURL(pwEntry).href)

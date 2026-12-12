@@ -11,7 +11,7 @@
  * 用法（可复跑）：
  *   # ① 先准备鉴权（DSH web 用签名 Cookie；探针从文件读，脚本里不存任何密钥）
  *   mkdir -p /tmp/ffprobe
- *   node -e '…' # 或直接复用 tools/hdr-probe-mint-cookie.mjs（本仓库只读 /root/.dsh/.credentials.yaml，不落盘密钥）
+ *   node -e '…' # 或直接复用 tools/hdr-probe-mint-cookie.mjs（只读宿主凭据文件，不把密钥写进仓库）
  *   # ② 跑探针
  *   node tools/hdr-probe.mjs --label before [--url 'http://127.0.0.1:3080/?railink=off']
  *

@@ -97,7 +97,7 @@ let reachable = true
 try { const r = await fetch('http://' + AUTHORITY + '/', { signal: AbortSignal.timeout(4000) }); reachable = [200, 401, 302].includes(r.status) } catch { reachable = false }
 if (!reachable) { console.log('SKIP audio-source-hunt-live-probe — :3080 不可达'); process.exit(0) }
 
-const pwEntry = [process.env.MPW_PLAYWRIGHT, path.join(PLUGIN, 'node_modules/playwright/index.js'), '/opt/node/lib/node_modules/playwright/index.js'].filter(Boolean)
+const pwEntry = [process.env.MPW_PLAYWRIGHT, path.join(PLUGIN, 'node_modules/playwright/index.js'), path.resolve(path.dirname(process.execPath), '../lib/node_modules/playwright/index.js')].filter(Boolean)
   .find((p) => { try { return fs.statSync(p).isFile() } catch { return false } })
 if (!pwEntry) { console.log('SKIP audio-source-hunt-live-probe — 找不到 playwright'); process.exit(0) }
 const pw = await import(pathToFileURL(pwEntry).href)

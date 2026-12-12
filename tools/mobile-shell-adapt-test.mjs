@@ -3,7 +3,7 @@
 // 事实依据（Lead 只读探针 + 本轮复核）：
 //   · dsh-mobile 0.8.3（profile 内 lib/client.js 45 处命中）注入 html.dsh-native-mobile-active
 //     根标记 + [data-dsh-mobile-sidebar(-root)] 外壳 DOM；
-//   · 本插件 client.js 在手机 WebView 里同样运行，基线对移动外壳 0 处理；
+//   · 本插件 client.js 在窄视口移动外壳里同样运行，基线对移动外壳 0 处理；
 //   · 有壁纸时 applyTokenOverrides 把宿主 --dsw-alias-bg-layer-1/2 全局改半透明 ⇒ 移动抽屉透字
 //     （归因假设，真机 A/B 待验——无手机通道，见报告"未验"）。
 // 修复（桌面行为逐字不变，门控严格）：

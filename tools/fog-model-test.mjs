@@ -695,7 +695,17 @@ const F7A_HOLDS = (css) => {
     const doc = globalThis.document
     const hdr = doc.createElement('header')
     hdr.className = 'wSkVaW_header'
+    /* 旧夹具只改 querySelector：findHostHeader 在 querySelectorAll 为空时回退到它。
+       新夹具：含 header、且不是磨砂层查询的选择器由 querySelectorAll 返回这枚标题栏。
+       为什么：生产代码只在 querySelectorAll 抛错时才回退。
+       语义保持：透明度 0 不注入，透明度 45 仍在这枚标题栏上注入一层。 */
     doc.querySelector = (sel) => (/header/i.test(String(sel)) ? hdr : null)
+    doc.querySelectorAll = (sel) => {
+      const s = String(sel)
+      if (/\.mpw-hdrFrost|data-plugin-panel|data-natural|data-plugin-bar/.test(s)) return []
+      if (/header/i.test(s)) return [hdr]
+      return []
+    }
     const T = globalThis.__mpwHdrFrostTest
     if (!T) return { err: 'no-hook' }
     T.sync()

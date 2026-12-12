@@ -234,7 +234,7 @@
    (a) 真 Chromium 里不透明源 iframe 的 `message` 事件 `ev.origin` 是否恒为字符串 `"null"`（本实现按规范假定；
    父页在沙箱档下若不匹配会**拒收** ⇒ 若某版本给出别的序列化形式，表现是"shim 握手收不到"，可在
    `window.__mpwWebFrameGuard.rejectReasons.origin` 立刻看到）；(b) 帧内 shim 在**真机 Adreno/移动端**
-   的微信/夸克类 WebView 上的 `origin` 行为；(c) `?webframe=compat` 下跨源（外部 URL）网页壁纸的
+   的内嵌 Chromium 上的 `origin` 行为；(c) `?webframe=compat` 下跨源（外部 URL）网页壁纸的
    `ev.origin` 是否等于其 `src` 的 origin（本实现按此推导，若不等则同样表现为拒收 + 台账可查）。
 4. **真机 / 真浏览器未验（F6）**：`sceneRendererUrl` 指向**局域网另一台机器**的渲染器（白名单档）时，
    令牌 `st` 的实际可用性未实测 —— 渲染器向宿主 `/raw` 发请求时携带的是它自己的 `Origin`

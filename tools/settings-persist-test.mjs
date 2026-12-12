@@ -121,7 +121,7 @@ class FakeHost {
   }
 }
 
-/** 真机现场那条档的"骨架"（字段名与值都取自 /root/.dsh-mpkg-wallpaper/settings.json + 浏览器 localStorage）。 */
+/** 持久化夹具：字段形状与测试语料目录一致，不是本机设置文件的副本。 */
 const USER_APPEARANCE = {
   source: '小鸟游星野Hoshino（中秋）|  秋星曜野 桂月垂光',
   mpkgKey: 'custom|3582362359',

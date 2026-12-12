@@ -127,6 +127,14 @@ function boot({ search = '', blankHeader = false, clientPath } = {}) {
     if (/main\.conversation/.test(sel)) return convRoot
     return null
   }
+  /* 旧夹具只改 querySelector。新夹具让 querySelectorAll 也返回这枚标题栏。
+     为什么：findHostHeader 只在 querySelectorAll 抛错时才回退。
+     语义保持：磨砂仍注入 __hdrNow。 */
+  globalThis.document.querySelectorAll = (sel) => {
+    if (/wSkVaW_header/.test(sel) && globalThis.__hdrNow) return [globalThis.__hdrNow]
+    if (/main\.conversation/.test(sel)) return [convRoot]
+    return []
+  }
   const bgImgEl = new FakeEl('img', 'mpw-bgImg'); bgImgEl.id = 'mpw-bgImg'; bgImgEl.setAttribute('src', 'data:image/png;base64,iVBORw0KGgo=')
   const bgWrapEl = new FakeEl('div', 'mpw-bgWrap'); bgWrapEl.id = 'mpw-bgWrap'
   const bgVideoEl = new FakeEl('video', 'mpw-bgVideo'); bgVideoEl.id = 'mpw-bgVideo'

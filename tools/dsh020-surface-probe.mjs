@@ -37,7 +37,7 @@ const ONLY_INNER = has('only-inner')
 const ONLY_MENU = has('only-menu')            // 只跑"模型选择器里谁在画白底"（第五批真机用）          // 只跑弹框内层复核（第四批真机用）
 const BROWSER = arg('browser', 'firefox')          // 只支持 firefox：本机（proot）Chromium 起得来但一建页就崩
                                                    // （browserType.launch 后 newPage 即 closed，已实测三种 flag 组合），
-                                                   // 用户 Via/Chromium 的差异只能靠"结构 + 计算样式"推断，见 tools/probe-out 说明
+                                                   // 不同 Chromium 的差异只能靠"结构 + 计算样式"推断，见 tools/probe-out 说明
 const ALLOW_HOST_WRITES = has('allow-host-writes')
 const WIDTH = Number(arg('width', '1440'))
 const HEIGHT = Number(arg('height', '900'))

@@ -4,7 +4,7 @@
 
 **一句话**：本模块从操作系统拿「现在在放什么」（曲名/艺术家/专辑/封面/进度/播放状态）并能下发
 播放控制，作为 NP 控件（`lib/now-playing.js`）将来接「真实系统媒体」的**服务端半边**。
-本机（Termux/proot Ubuntu，无桌面环境）**取不到任何数据** —— 这不是缺陷，是被**推导**出来的结论
+无桌面会话总线的环境**取不到任何数据** —— 这不是缺陷，是被**推导**出来的结论
 （§2）。交付的是**可插拔适配器 + 诚实的能力探测**，不是"假装能用"。
 
 **本轮做完了什么 / 没做什么（边界，别误读）**：
@@ -65,7 +65,7 @@ $ uname -a
 Linux localhost 6.17.0-PRoot-Distro #1 SMP PREEMPT_DYNAMIC ... aarch64 aarch64 aarch64 GNU/Linux
 ```
 
-**结论（推导，不是硬编码）**：本机是 Android/Termux + proot Ubuntu、**没有桌面环境**；
+**结论（推导，不是硬编码）**：当前环境**没有桌面会话总线**；
 `XDG_RUNTIME_DIR` 为空且 `/run/user` 不存在 ⇒ **没有 D-Bus 会话总线** ⇒ Linux 侧的 MPRIS
 （`org.mpris.MediaPlayer2.*`）在这台机器上**取不到数据**。
 

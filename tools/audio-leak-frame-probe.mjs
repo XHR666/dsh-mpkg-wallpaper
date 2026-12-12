@@ -15,8 +15,8 @@
 //   node tools/audio-leak-frame-probe.mjs --mount-scene --refresh # 挂**场景渲染器档**（写档案后刷新），量帧内的图级输出
 //   node tools/audio-leak-frame-probe.mjs --json              # 只打印机器可读 JSON
 //
-// 诚实边界：本机是桌面 Firefox（llvmpipe），用户的现场是 Android WebView/Adreno；
-//   `--permissive`（默认开）用 `media.autoplay.*` 预置项模拟"WebView 允许自动播放"——
+// 诚实边界：本机是桌面 Firefox（llvmpipe），现场是另一套 Chromium；
+//   `--permissive`（默认开）用 `media.autoplay.*` 预置项模拟"允许自动播放"——
 //   桌面缺省策略下不点一下根本不出声，量不到"漏音"这件事本身。
 import fs from 'node:fs'
 import os from 'node:os'
@@ -99,7 +99,7 @@ const FRAME_READ = () => {
     graph: (() => { try { return (typeof window.__mpwAudioGraph === 'function') ? window.__mpwAudioGraph() : null } catch (e) { return null } })(),
     bus: (() => { try { return window.__mpwAudioBus ? { mode: window.__mpwAudioBus.mode, muted: window.__mpwAudioBus.muted, redirects: (window.__mpwAudioBus.report() || {}).redirects } : null } catch (e) { return null } })(),
     /* 用户激活 + 逐元素 play() 的真实裁决：把"浏览器策略挡住"与"产品自己不放"分开。
-       桌面缺激活 ⇒ 读数是"元素在放、但一个字节都没出去"，真机 WebView（免手势）没有这道闸。 */
+       桌面缺激活 ⇒ 读数是"元素在放、但一个字节都没出去"，免手势的 Chromium 没有这道闸。 */
     act: (() => { try { return navigator.userActivation ? { hasBeenActive: !!navigator.userActivation.hasBeenActive, isActive: !!navigator.userActivation.isActive } : null } catch (e) { return null } })(),
     probeErr: P.err,
   }
@@ -354,7 +354,7 @@ try {
     }
     if (has('frame-play')) {
       /* 帧内 `play()` 的真实裁决：桌面缺用户激活时这里会给出 NotAllowedError（= 策略挡住的证据，
-         **不是**"我们静音成功了"）；真机 WebView 免手势 ⇒ 这行会 'ok'，声音就出去了。 */
+         **不是**"我们静音成功了"）；免手势的 Chromium ⇒ 这行会 'ok'，声音就出去了。 */
       const res = []
       for (const fr of page.frames()) {
         if (fr === page.mainFrame()) continue

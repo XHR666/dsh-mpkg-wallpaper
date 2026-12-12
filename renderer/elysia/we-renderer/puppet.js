@@ -81,7 +81,7 @@ export function installPuppet(proto) {
         const flipY = (y) => rawBounds.maxY - y;
         const img = this._rasterizeMesh(mesh, tex, skinned, rawBounds, W, H, flipY);
         // 定位: puppet 网格顶点是相对对象中心的局部坐标 (lwe CImage.cpp:536 size/2+raw)。
-        // 保持原实现 (origin + rawBounds, 用户实测 scale=1 正确), 仅修复 scale≠1
+        // 保持原实现 (origin + rawBounds, scale=1 时定位正确), 仅修复 scale≠1
         // 的定位偏移 (sf39d): 官方模型矩阵 scale 同时缩放位置, 网格左/上边界应乘
         // scale — 旧实现 dx = origin + minX 未乘 scale → scale≠1 时整体偏移。
         const orthoP = this.scene.general && this.scene.general.orthogonalprojection;
