@@ -200,12 +200,14 @@ const LEDGER = [
   LI('tools/secret-scan-test.mjs', 'code-tmp-literal', ['默认 ', TMP, '/ffprobe/cookie.json）'], '上一条白名单的**理由文本**（描述被豁免的路径），不是运行时代码'),
   LI('tools/settings-persist-live-probe.mjs', 'code-tmp-literal', ["arg('out', '", TMP, "/mpw-settings-persist')"], '手工真机探针的 CLI 默认落点（--out 可覆盖）'),
   LI('tools/wallpaper-lifecycle-live-probe.mjs', 'code-tmp-literal', ["arg('out', '", TMP, "/mpw-lifecycle')"], '手工真机探针的 CLI 默认落点（--out 可覆盖）'),
-  // ── B1 宿主绝对路径：存量 7 处（其中 2 处是别的门禁自己的"自指图案"） ──
-  LI('tools/dir-picker-probe.mjs', 'host-root', ["'", P, "root/.dsh/profiles/web/node_modules/dsh-mpkg-wallpaper/lib/client.js'"], '手工探针取"本机 DSH profile 里的插件副本"当对照，脚本只在本机手动跑（--before-client 另有一份）'),
-  LI('tools/dir-picker-probe.mjs', 'host-root', ["'", P, "root/.dsh/profiles/web/cordis.patch.yml'"], '同一条手工探针要"碰一下"本机 profile 的挂载文件来复现现场（用户手动跑，不进任何门禁）'),
+  /* 判据演进留痕（R19）：
+     原账本：dir-picker-probe 两条、np-media-live-probe 一条，豁免写死的 /root 路径。
+     新账本：这三条删除。
+     为什么：那三行已改成 os.homedir()，特征子串不在文件里，留着就是腐烂。
+     语义保持：其余豁免仍必须逐条命中；新代码里不再出现那三处宿主根字面量。 */
+  // ── B1 宿主绝对路径：存量里仍在的条目（其中 2 处是别的门禁自己的自指图案） ──
   LI('tools/dir-picker-test.mjs', 'host-home', ["'", P, "home/u/Pictures'"], 'B 组假 DOM 用例的**合成夹具路径**（假用户 u），与断言里的期望值逐字同源'),
   LI('tools/dir-picker-test.mjs', 'host-home', ["'", P, "home/u/Pictures/a'"], '同上：按 Enter 进子目录那条断言的期望值'),
-  LI('tools/np-media-live-probe.mjs', 'host-root', ["arg('settings', '", P, "root/.dsh-mpkg-wallpaper/settings.json')"], '手工真机探针读真机 settings.json 的默认路径（--settings 可覆盖）'),
   LI('tools/integrity-check.mjs', 'host-root', ["'", P, "root/Desktop/' + 'DSHarea'"], '门禁**自己的自指图案**（按片段拼装，躲开自己）：本条就是"允许宿主根字面量出现"的唯一理由'),
   LI('tools/secret-scan-test.mjs', 'host-root', ["'", P, "root/Desktop/' + 'DSHarea'"], '同上：敏感信息门禁的自指图案（与 integrity-check 互为交叉校验，两处都要留）'),
   /* ①(2026-11-06 对抗审查 P2-5) 存量补账：A9 断言的 file:// 输入夹具字符串（db802e6 引入该行）——

@@ -74,8 +74,14 @@ console.log('== A 组：静态（闸门 / 三工人 / mpwperf / 文档登记）=
 ok('A1 闸门定义存在：mpwHeavyGate + mpwHeavyAnimRunning（getAnimations 只读、不强制布局）',
   CLIENT.includes('function mpwHeavyGate(name, fn) {') && CLIENT.includes('function mpwHeavyAnimRunning() {')
   && /document\.getAnimations && document\.getAnimations\(\)\.length/.test(CLIENT))
-ok('A2 重活闸门：sblur / hdrBlur / npFit 走闸门；popTag 改为只处理**新增子树**（不再全文档扫描 ⇒ 不再需要闸门，也不该再登记）',
-  CLIENT.includes('mpwHeavyGate("sblur"') && CLIENT.includes('mpwHeavyGate("hdrBlur"')
+/* 判据演进留痕（R19）：
+   原断言：sblur / hdrBlur / npFit 三处都登记 mpwHeavyGate。
+   新断言：sblur 与 npFit 仍登记；hdrBlur 不再登记。
+   为什么：setupHeaderBlurWatch 已改成启动时清一次遗留属性，不再对每次 DOM 变更做全文档扫描，闸门没有可拦的重活。
+   语义保持：sblur、npFit 的重活仍走闸门；popTag 仍不登记闸门，仍只走新增子树快路。 */
+ok('A2 重活闸门：sblur / npFit 走闸门；hdrBlur 不再扫描故不登记；popTag 只处理新增子树',
+  CLIENT.includes('mpwHeavyGate("sblur"') && !CLIENT.includes('mpwHeavyGate("hdrBlur"')
+  && CLIENT.includes('headerBlurWatch = false')
   && CLIENT.includes('npFitGate("npFit", evaluate)')
   && !CLIENT.includes('mpwHeavyGate("popTag"')
   && (CLIENT.match(/\n\s*mpwTagPopoverBg\(\);\n/g) || []).length === 1
