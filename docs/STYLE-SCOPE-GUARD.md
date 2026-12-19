@@ -250,3 +250,17 @@ bash tools/check.sh                           # 门禁第 11 步就是全量模�
 | `host:aria-hidden-deco` | refine | `[aria-hidden="true"]` | DSH022(2026-11-15)：宿主装饰层标记（菜单 material 内层 div aria-hidden=true，无子节点）：只作为已锚定弹层壳下的特异性细化（DSH022 内层 material 透明化的暗色抬档变体），不单独命中任何元素 | 本表 |
 | `host:changes-hover-preview` | anchor | `[data-changes-hover-preview]` | 2026-11-18：宿主改动文件悬停预览（FileDiff header/body）。卡片底用 `--dsw-alias-bg-layer-1`，有壁纸时半透明且没有模糊，未改行透出后面的字。只给 `:has(> [data-changes-hover-preview])` 补菜单档模糊，红/绿行底色不动 | 本表 |
 | `host:plugin-page-natural` | anchor | `[data-natural]` | 2026-11-18：插件页吸顶 Header 的 `::before` 用半透明 `--dsw-alias-bg-base` 铺出一条接近标题栏高度的底。这条伪元素改成透明且不再自带模糊，和下面的页面看同一张壁纸 | 本表 |
+| `host:dsh030-menu-shell` | anchor | `[class*="_62tZbq_surface"]` / `[class*="_62tZbq_material"]` | DSH 0.3.0-rc.2 MenuSurface 换代（原 `1w4el`）：外壳画底与模糊，内层 material 透明且无模糊，避免双层白/双层模糊 | 本表 |
+| `host:dsh030-menu-list` | refine | `[class*="hRNjzW_list"]` / `[class*="hRNjzW_submenu"]` | DSH 0.3.0-rc.2 菜单列表容器：只关闭其 `::before` 模糊，避免与外壳模糊叠加 | 本表 |
+| `host:dsh030-menu-heading` | refine | `[class*="yooxNa_heading"]` | DSH 0.3.0-rc.2 菜单吸顶分组标题：仅清透明底色，透出外壳玻璃 | 本表 |
+| `host:dsh030-tooltip-bubble` | anchor | `[class*="GmDIwq_bubble"]` | DSH 0.3.0-rc.2 Tooltip 气泡（替代旧 `_bubble_`）：统一弹层表面 token 与 `--dsw-alias-label-primary` 文字色，禁用重复 `::before` 模糊 | 本表 |
+| `host:dsh030-tooltip-key` | refine | `[class*="_key"]` | Tooltip 内快捷键徽标（限定在 `GmDIwq_bubble` 作用域内）：按主题主文字色混色绘制半透明底 | 本表 |
+| `host:dsh030-hover-card` | anchor | `[class*="kxABTG_copyable"]` / `[class*="kxABTG_card"]` / `[class*="kxABTG_preview"]` | DSH 0.3.0-rc.2 HoverCard（原 `_card_38jqx_` / `_copyable_`）：统一会话预览表面与模糊，`surfaceTheme`/`preview` 保留子元素语义色 | 本表 |
+| `host:dsh030-subagent-tree` | anchor | `[class*="l8Yn8G_menu"]` / `[class*="l8Yn8G_menuBody"]` | DSH 0.3.0-rc.2 子智能体树菜单（原 `ZKlsPq_menu`）：外壳单层 `::before` 玻璃，内层 `menuBody` 透明 | 本表 |
+| `host:dsh030-session-panel` | anchor | `[data-session-panel]` | DSH 0.3.0-rc.2 会话面板浮层：补充弹层表面 token 与模糊 | 本表 |
+| `host:dsh030-float-panels` | anchor | `[class*="X_2TxG_registry"]` 等 9 个新浮层类 | DSH 0.3.0-rc.2 新浮层（`X_2TxG_registry` / `k-1LKG_overlay` / `k-1LKG_settings` / `ovHEHG_panel` / `JqwYuG_panel` / `mna1RW_warningPopover` / `nO21kq_statusFloat` / `UDZgeq_panel` / `siGWGW_panel`）：继承半透明 layer 底但缺模糊，统一补弹层玻璃 | 本表 |
+| `host:plugin-bar-compact` | refine | `[data-compact]` | 插件页吸顶条紧凑态属性：仅在 `body[data-mpw-float]` 悬浮卡片下隐藏 `::after` 分隔线 | 本表 |
+| `third:market-root-head` | anchor | `[data-dsh-market-root]` / `[class$="_head"]` | 插件市场顶部标题与 tab 栏（非 plugins-tab 布局）：悬浮模式下绘制连续圆角磨砂卡片，不拦截下拉溢出 | 本表 |
+| `host:task-page-heading` | refine | `[class*="pageHeading"]` | 自动化任务页标题栏（限定在 `[data-testid="task-manager-page"]` 下）：悬浮模式下改为吸顶连续圆角磨砂卡片 | 本表 |
+| `third:market-sponsor-pop` | refine | `[class*="sponsorPop"]` | 插件市场赞助商展开浮层（限定在 `[data-dsh-market-root]` 下）：有壁纸时补弹层表面 token 与模糊，避免文字透叠 | 本表 |
+| `third:dsh-im-header` | anchor | `[class*="dim-pluginPage"]` / `[class*="dim-title"]` | `@xmanrui/dsh-im` 独立侧栏页标题栏（排除设置弹窗副本）：悬浮模式下改为吸顶连续圆角磨砂卡片（`::before` 磨砂），并排除 `wide` 标题栏桥 | 本表 |

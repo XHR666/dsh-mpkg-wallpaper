@@ -826,6 +826,7 @@ node tools/renderer-source-switch-test.mjs || fail=$((fail + 1))       # Z11：�
 node tools/wallpaper-fail-identity-test.mjs || fail=$((fail + 1))      # Z12：加载失败身份保真（三场景 A/B/C + 伪 image 修复 + 3 变异）
 node tools/mobile-shell-adapt-test.mjs || fail=$((fail + 1))           # Z13：移动外壳门控/l1 实底补偿/慢链路看门狗分流（4 变异）
 node tools/dsh022-ui-test.mjs || fail=$((fail + 1))                    # DSH022(2026-11-15)：菜单 material 1w4el 换代（B2/B5/B7）+ 原生 dialog 兜底（B11）+ 用户消息框模糊开关全链路（B12；4 变异）
+node tools/dsh030-ui-test.mjs || fail=$((fail + 1))                    # DSH030(2026-12-19)：右栏跳屏修复 + 0.3.0-rc.2 弹层/HoverCard/Tooltip/子智能体树 + 悬浮吸顶标题卡（5 变异）
 node tools/rightbar-session-switch-test.mjs || fail=$((fail + 1))      # DSH022(2026-11-15) 4.A：切会话后 hidden 保留的右栏不算展开（2 变异）
 fi                                     # ← 第 6 步结束
 gate_end 6

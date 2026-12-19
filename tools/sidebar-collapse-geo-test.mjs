@@ -325,9 +325,12 @@ for (const m of MUTANTS) {
   ok('G1b rs-surface ::before = absolute inset:0（wrapper 磨砂在位）',
     rsRule.includes('position: absolute') && rsRule.includes('inset: 0') && rsRule.includes('backdrop-filter'),
     rsRule.trim().slice(0, 110))
-  // G1c 面板 = wrapper（overflow:hidden，不滚动）
-  ok('G1c 面板 overflow:hidden（wrapper 不滚动）',
-    /\[data-sidebar-right-panel="push"\][^{}]*\{[^}]*overflow: hidden !important/.test(css))
+  // G1c 面板 = wrapper（overflow:clip，不产生滚动容器，防止 alignChip scrollIntoView 拉偏视口）
+  // 判据演进留痕（R19）：overflow: hidden !important -> overflow: clip !important；
+  // 原因：hidden 允许程序化 scrollIntoView 滚动，dockkit alignChip 会导致展开/切换跳屏；
+  // 语义等价：仍保留圆角裁切且 wrapper 本身不滚动。
+  ok('G1c 面板 overflow:clip（wrapper 不滚动且禁程序化滚动）',
+    /\[data-sidebar-right-panel="push"\][^{}]*\{[^}]*overflow: clip !important/.test(css))
   // G2 禁止 sticky + 负 margin-bottom 组合（防回归）
   ok('G2 无 sticky + 负 margin-bottom 磨砂组合（防 sticky 路线回归）',
     !/position:\s*sticky[^}]*margin-bottom:\s*calc\(20px\s*-\s*100vh\)/.test(stripped))
@@ -382,9 +385,12 @@ for (const m of MUTANTS) {
     /display:\s*flex !important/.test(css) && /flex-direction:\s*column !important/.test(css))
   ok('H3b 面板子代 min-height:0（flex 收缩允许）',
     /> \*\s*\{[^}]*min-height:\s*0 !important/.test(css))
-  // H4 面板仍 overflow:hidden（wrapper 不滚动，磨砂 ::before 不参与滚动）
-  ok('H4 面板 overflow:hidden 保留（wrapper 不滚动，磨砂 ::before 不参与滚动）',
-    /\[data-sidebar-right-panel="push"\][^{}]*\{[^}]*overflow: hidden !important/.test(css))
+  // H4 面板仍 overflow:clip（wrapper 不滚动，磨砂 ::before 不参与滚动）
+  // 判据演进留痕（R19）：overflow: hidden !important -> overflow: clip !important；
+  // 原因：hidden 会形成 scroll container，dockkit alignChip scrollIntoView 触发跳屏；
+  // 语义等价：裁切行为保持，同时阻止程序化滚动。
+  ok('H4 面板 overflow:clip 保留（wrapper 不滚动，磨砂 ::before 不参与滚动）',
+    /\[data-sidebar-right-panel="push"\][^{}]*\{[^}]*overflow: clip !important/.test(css))
 }
 {
   // H-MUT：面板 height 改回 auto（回归复刻）⇒ H1 必红

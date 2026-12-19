@@ -62,12 +62,15 @@ let css = cssFloat()
 let bare = stripComments(css)
 {
   const tokenBody = ruleBody(css, 'body {\n\t--mpw-r-lg')
-  ok('A1 半径族 + 曲率档位单点定义（--mpw-r-lg/md/sm = 16/10/6px + --mpw-corner-shape: superellipse(4)）',
+  // 判据演进留痕（R19）：--mpw-corner-shape 由 superellipse(4) 对齐为 superellipse(1.5)；
+  // 原因：superellipse(4) 在 Chromium 148 下曲率接近方角，与宿主 --dsw-corner-shape 不一致；
+  // 语义保留：仍单点定义在 body 且全部包裹于 @supports (corner-shape: superellipse(1.5))。
+  ok('A1 半径族 + 曲率档位单点定义（--mpw-r-lg/md/sm = 16/10/6px + --mpw-corner-shape: superellipse(1.5)）',
     decl(tokenBody, '--mpw-r-lg') === '16px' && decl(tokenBody, '--mpw-r-md') === '10px'
-    && decl(tokenBody, '--mpw-r-sm') === '6px' && decl(tokenBody, '--mpw-corner-shape') === 'superellipse(4)',
+    && decl(tokenBody, '--mpw-r-sm') === '6px' && decl(tokenBody, '--mpw-corner-shape') === 'superellipse(1.5)',
     JSON.stringify(tokenBody && tokenBody.replace(/\s+/g, ' ').slice(0, 120)))
 
-  const supIdx = bare.indexOf('@supports (corner-shape: superellipse(4))')
+  const supIdx = bare.indexOf('@supports (corner-shape: superellipse(1.5))')
   let supEnd = -1
   if (supIdx >= 0) {
     const b0 = bare.indexOf('{', supIdx)
@@ -77,9 +80,16 @@ let bare = stripComments(css)
   }
   const csHits = [...bare.matchAll(/[^-\w]corner-shape\s*:/g)].map((m) => m.index)
   const outside = csHits.filter((i) => i < supIdx || i >= supEnd)
-  ok('A2 每一处 corner-shape 声明都在 @supports (corner-shape: superellipse(4)) 块内（不支持环境零生成）',
+  ok('A2 每一处 corner-shape 声明都在 @supports (corner-shape: superellipse(1.5)) 块内（不支持环境零生成）',
     supIdx >= 0 && supEnd > supIdx && outside.length === 0,
     'hits=' + csHits.length + ' outside=' + JSON.stringify(outside))
+  const supSlice = supIdx >= 0 ? bare.slice(supIdx, supEnd) : ''
+  const varShapeRule = (/([^{}]+)\{[^}]*corner-shape:\s*var\(--mpw-corner-shape\)/.exec(supSlice) || [])[1] || ''
+  const roundRule = (/([^{}]+)\{[^}]*corner-shape:\s*round\s*;/.exec(supSlice) || [])[1] || ''
+  const roundReq = ['.mpw_switch', '.mpw_switch::after', '.mpw_switch.mpw_new', '.mpw_switch.mpw_new::after', '.mpw_presetChip', '.mpw_presetSwatch']
+  ok('A4 胶囊开关/正圆控件显式 corner-shape: round 且 .mpw_presetChip 不在 var(--mpw-corner-shape) 列表',
+    roundReq.every((s) => roundRule.includes(s)) && !varShapeRule.includes('.mpw_presetChip'),
+    'round=' + roundRule.replace(/\s+/g, ' ').trim())
 
   const expectMd = [['.mpw_input {'], ['.mpw_button {'], ['.mpw_scanSel {'], ['.mpw_busy {'], ['.mpw_updBadge {']]
   const badMd = expectMd.filter(([sel]) => decl(ruleBody(css, sel), 'border-radius') !== 'var(--mpw-r-md)')
@@ -179,7 +189,7 @@ console.log('\n== D. 红线（回退层不做）+ 应用面抽查 ==')
     (bare.match(/clip-path\s*:/g) || []).length === 0, '')
   ok('D2 产物零 mask 声明（同上）',
     (bare.match(/(^|[^-\w])mask\s*:/g) || []).length === 0, '')
-  const supIdx = bare.indexOf('@supports (corner-shape: superellipse(4))')
+  const supIdx = bare.indexOf('@supports (corner-shape: superellipse(1.5))')
   const supEnd = bare.indexOf('}', bare.indexOf('corner-shape: var(--mpw-corner-shape);', supIdx)) // 应用面块结束
   ok('D3 应用面含设置面板控件与悬浮外壳（.mpw_input 与 body[data-mpw-float] 外壳都在 @supports 块内）',
     supIdx >= 0
@@ -194,8 +204,8 @@ const MUTANTS = [
       '\tborder: 1px solid var(--dsw-alias-border-l2); border-radius: 10px;\n\tbackground: var(--dsw-alias-bg-module-platform); color: var(--dsw-alias-label-primary);'),
     verify: (s) => s.indexOf('border-radius: 10px;\n\tbackground: var(--dsw-alias-bg-module-platform)') >= 0 },
   { id: 'M2', what: '拆掉 @supports 包裹 ⇒ A2 必红', expect: ['A2'],
-    patch: (s) => s.replace('@supports (corner-shape: superellipse(4)) {', '/* M2: wrapper removed */'),
-    verify: (s) => s.indexOf('@supports (corner-shape: superellipse(4)) {') < 0 },
+    patch: (s) => s.replace('@supports (corner-shape: superellipse(1.5)) {', '/* M2: wrapper removed */'),
+    verify: (s) => s.indexOf('@supports (corner-shape: superellipse(1.5)) {') < 0 },
   { id: 'M3', what: '.mpw_tab 内半径改回硬编码 8px（同心契约破坏）⇒ B2 必红', expect: ['B2'],
     patch: (s) => s.replace('\tborder-radius: max(0px, calc(var(--mpw-r-outer, 12px) - var(--mpw-gap, 4px)));', '\tborder-radius: 8px; /* M3 */'),
     verify: (s) => s.split('border-radius: 8px; /* M3 */').length === 2 },
@@ -211,7 +221,7 @@ function runChecks(clientPath) {
     const c = String(globalThis.__mpwBuildCss ? globalThis.__mpwBuildCss({ float: true }) : '')
     cancelWorldTimers()
     const b = stripComments(c)
-    const supIdx = b.indexOf('@supports (corner-shape: superellipse(4))')
+    const supIdx = b.indexOf('@supports (corner-shape: superellipse(1.5))')
     let supEnd = -1
     if (supIdx >= 0) {
       const b0 = b.indexOf('{', supIdx)
