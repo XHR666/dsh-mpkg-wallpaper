@@ -262,5 +262,8 @@ bash tools/check.sh                           # 门禁第 11 步就是全量模�
 | `host:plugin-bar-compact` | refine | `[data-compact]` | 插件页吸顶条紧凑态属性：仅在 `body[data-mpw-float]` 悬浮卡片下隐藏 `::after` 分隔线 | 本表 |
 | `third:market-root-head` | anchor | `[data-dsh-market-root]` / `[class$="_head"]` | 插件市场顶部标题与 tab 栏（非 plugins-tab 布局）：悬浮模式下绘制连续圆角磨砂卡片，不拦截下拉溢出 | 本表 |
 | `host:task-page-heading` | refine | `[class*="pageHeading"]` | 自动化任务页标题栏（限定在 `[data-testid="task-manager-page"]` 下）：悬浮模式下改为吸顶连续圆角磨砂卡片 | 本表 |
-| `third:market-sponsor-pop` | refine | `[class*="sponsorPop"]` | 插件市场赞助商展开浮层（限定在 `[data-dsh-market-root]` 下）：有壁纸时补弹层表面 token 与模糊，避免文字透叠 | 本表 |
+| `third:market-sponsor-pop` | refine | `[class$="_sponsorPop"]` / `[class$="_sponsorPopItem"]` | 插件市场赞助商展开浮层外壳与条目（限定在 `[data-dsh-market-root]` 下）：后缀精确匹配，只给外壳补弹层表面 token 与模糊，避免给标题/说明子节点画白底矩形 | 本表 |
 | `third:dsh-im-header` | anchor | `[class*="dim-pluginPage"]` / `[class*="dim-title"]` | `@xmanrui/dsh-im` 独立侧栏页标题栏（排除设置弹窗副本）：悬浮模式下改为吸顶连续圆角磨砂卡片（`::before` 磨砂），并排除 `wide` 标题栏桥 | 本表 |
+| `host:dsh-native-tab-host` | anchor | `[data-dsh-native-tab-host]` | 宿主右栏原生页签容器：仅用于限定文件搜索框高度修复的作用域 | 本表 |
+| `third:bs-files-search` | refine | `[class*="editorTreeSearch"]` / `[class*="editorSearchInput"]` | better-sidebar 文件页搜索框（限定在 `[data-dsh-native-tab-host]` 下）：在 coarse 指针设备上收束 `min-height`，避免顶部两圆角被裁平 | 本表 |
+| `host:dsh030-menu-item` | anchor | `[class*="hRNjzW_item"]` | DSH 0.3.0-rc.2 菜单项：在 `@media (any-hover: hover)` 下补交互悬停高亮背景 | 本表 |

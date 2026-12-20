@@ -76,7 +76,12 @@ function withQuery(node) {
 	return node
 }
 
-const HIDE = 'html body:not(' + LIVE + ') [data-rightbar-collapsed="true"] [data-sidebar-right-panel]'
+/* 判据演进留痕（R19）：
+   原断言：HIDE = html body:not(LIVE) [data-rightbar-collapsed="true"] [data-sidebar-right-panel]。
+   新断言：HIDE 增加 :not([data-animating])。
+   为什么：收起过渡期间（.pI_x6G_frame[data-animating]）需等 0.3s 位移滑出完成，过渡结束后立即隐藏并清边框。
+   语义保持：仍只认可见会话里的 open（LIVE），裸 :has 仍被 C1/M2 拦红。 */
+const HIDE = 'html body:not(' + LIVE + ') [data-rightbar-collapsed="true"]:not([data-animating]) [data-sidebar-right-panel]'
 
 function run(text) {
 	const api = load(text)
