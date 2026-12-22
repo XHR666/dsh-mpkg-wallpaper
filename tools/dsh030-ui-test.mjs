@@ -147,6 +147,9 @@ function evalChecks(clientPath) {
   const f7 = /"--dsw-alias-interactive-bg-hover":\s*\{\s*light:\s*toAlpha\("--dsw-static-neutral-bluish-950",\s*0\.09\),\s*dark:\s*toAlpha\("--dsw-static-neutral-bluish-00",\s*0\.12\)/s.test(src)
     && /@media \(any-hover: hover\)[\s\S]*?\[role="menuitemcheckbox"\][\s\S]*?\[class\*="hRNjzW_item"\][\s\S]*?\[class\$="_sponsorPopItem"\]:hover/.test(cssOn)
     && !cssNoWall.includes('any-hover: hover');
+  const f8 = /html body \.pI_x6G_frame\s*\{\s*overflow:\s*clip !important;\s*\}/s.test(cssOn)
+    && !/html body \.pI_x6G_frame\s*\{\s*overflow:\s*clip !important;\s*\}/s.test(cssNoWall)
+    && src.includes('if (frameEl && frameEl.scrollLeft) { try { frameEl.scrollLeft = 0; } catch (e) {} }');
 
   return {
     A1: a1, A2: a2, A3: a3,
@@ -154,7 +157,7 @@ function evalChecks(clientPath) {
     C1: c1, C2: c2, C3: c3,
     D1: d1, D2: d2, D3: d3, D4: d4, D5: d5,
     E1: e1,
-    F1: f1, F2: f2, F3: f3, F4: f4, F5: f5, F6: f6, F7: f7,
+    F1: f1, F2: f2, F3: f3, F4: f4, F5: f5, F6: f6, F7: f7, F8: f8,
   };
 }
 
@@ -187,6 +190,7 @@ const LABELS = {
   F5: 'F5 unifyTakeover 移除右栏 position: relative、首帧 _tabHost 透明、右栏位移同步且动画期间推迟重活',
   F6: 'F6 文件页搜索框在 coarse 指针下收束 min-height: 0 与 height: 28px',
   F7: 'F7 interactive-bg-hover 改用轻度对比纱且 @media (any-hover: hover) 覆盖菜单与赞助项悬停',
+  F8: 'F8 .pI_x6G_frame 使用 overflow: clip 防止右栏离屏位移引发 frame.scrollLeft 左移',
 };
 for (const [k, label] of Object.entries(LABELS)) ok(label, base[k], '');
 
@@ -273,6 +277,10 @@ mutant('M15 interactive-bg-hover 退回 92% 纯白',
   'light: toAlpha("--dsw-static-neutral-bluish-950", 0.09),\n\t\t\t\t\tdark: toAlpha("--dsw-static-neutral-bluish-00", 0.12)',
   'light: toAlpha("--dsw-static-neutral-bluish-00", 0.92),\n\t\t\t\t\tdark: toAlpha("--dsw-static-neutral-bluish-850", 0.88)',
   ['F7']);
+mutant('M16 .pI_x6G_frame 退回 overflow: hidden',
+  'html body .pI_x6G_frame {\n\toverflow: clip !important;\n}',
+  'html body .pI_x6G_frame {\n\toverflow: hidden !important;\n}',
+  ['F8']);
 
 console.log(`===== ${pass} 通过 / ${fail} 失败 =====`);
 process.exit(fail ? 1 : 0);
